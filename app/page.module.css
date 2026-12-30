@@ -1,0 +1,57 @@
+.header,
+.layout {
+  max-width: 90rem;
+  margin: 0 auto;
+  padding-inline: 1.25rem;
+}
+
+.header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.25rem 1.25rem;
+  padding-block: 1.25rem;
+}
+
+.header p {
+  flex: 1 1 16rem;
+  color: var(--lab-text-muted);
+}
+
+.header a {
+  padding-block: 0.25rem;
+}
+
+.layout {
+  padding-block: 0.5rem 4rem;
+}
+
+.main {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 2.5rem;
+}
+
+.panel {
+  margin-bottom: 1.5rem;
+}
+
+@media (min-width: 64rem) {
+  .header,
+  .layout {
+    padding-inline: 2rem;
+  }
+
+  .layout {
+    display: grid;
+    grid-template-columns: 17.5rem minmax(0, 1fr);
+    align-items: start;
+    gap: 2.5rem;
+  }
+
+  .panel {
+    position: sticky;
+    top: 1.5rem;
+    margin: 0;
+  }
+}

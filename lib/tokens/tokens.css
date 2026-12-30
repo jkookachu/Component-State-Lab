@@ -1,0 +1,47 @@
+/*
+ * The Studio preset, scoped to any element with data-theme so light and dark
+ * can sit on the same page. Phase 2 derives the accent colors from one input.
+ */
+[data-theme] {
+  --font-family: var(--font-hanken), system-ui, sans-serif;
+  --radius: 6px;
+  --border-width: 1px;
+  --control-height: 40px;
+  --control-padding-x: 16px;
+  --control-padding-y: 8px;
+  --motion-duration: 150ms;
+
+  background: var(--color-surface);
+  color: var(--color-text);
+  font-family: var(--font-family);
+}
+
+[data-theme="light"] {
+  color-scheme: light;
+  --color-surface: #ffffff;
+  --color-text: #1c1d1b;
+  --color-accent: #0d6670;
+  --color-accent-hover: #0a545d;
+  --color-accent-pressed: #07424a;
+  --color-accent-subtle: #e4f0f1;
+  --color-accent-subtle-pressed: #d2e6e8;
+  --color-on-accent: #ffffff;
+  --color-focus-ring: #0d6670;
+  --color-disabled-surface: #e6e7e3;
+  --color-disabled-text: #84877f;
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+  --color-surface: #151716;
+  --color-text: #eef0ec;
+  --color-accent: #5cb6c1;
+  --color-accent-hover: #76c6d0;
+  --color-accent-pressed: #92d5dd;
+  --color-accent-subtle: #1a3033;
+  --color-accent-subtle-pressed: #214146;
+  --color-on-accent: #000000;
+  --color-focus-ring: #5cb6c1;
+  --color-disabled-surface: #2a2d2b;
+  --color-disabled-text: #7c8079;
+}
