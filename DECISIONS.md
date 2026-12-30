@@ -60,3 +60,17 @@ Choices the spec did not cover, or where two parts of it disagreed. Format: what
 - **A failed load does not mark the field invalid, and offers "Try again".** Alternative: a red border. The visitor did nothing wrong. A wrong answer still sets `aria-invalid`.
 - **Broad searches answer more slowly in the demo.** Alternative: one fixed delay. Answers can then arrive out of order, which is the case the component has to survive.
 - **Combobox repeats some Text Field styles.** Alternative: a shared file. Each component can be copied on its own.
+
+## Phase 3, File Upload
+
+- **A real file input, invisible, covers the whole drop area.** Alternative: a button that clicks a hidden input. The browser then handles clicks, keys, and screen readers, and there is less to break.
+- **Uploading starts as soon as a good file is chosen.** Alternative: a separate Upload button. One less step, and Cancel is right there.
+- **One file at a time.** Alternative: a list. The spec describes one file, and a list would need its own set of states.
+- **"File attached" is a file saved earlier. Success is a file that just finished.** Alternative: treat them as one state. A returning visitor does not need to be told that it worked again.
+- **The Error row shows two examples.** Alternative: only one. A wrong file and a broken upload need different fixes, so they look different.
+- **A wrong file is not attached. A failed upload keeps its file.** Alternative: treat both the same. Trying again should not mean finding the file again.
+- **"Cancel" becomes "Remove" on the same button.** Alternative: two buttons. Keyboard focus stays in place when the upload ends.
+- **Screen readers hear the start and the result, not every percent.** Alternative: announce progress. It would talk over everything else. The bar still reports its value when asked.
+- **File sizes round up.** Alternative: normal rounding, which can say a file is 5 MB and over the 5 MB limit.
+- **File type is checked by the end of the name.** Alternative: read the file's contents. That is a server's job, and this demo says it never uses the file.
+- **A drop is refused while a file is attached or the field is off.** Alternative: ignore it. The browser would then open the file and leave the page.

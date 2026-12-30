@@ -249,11 +249,86 @@ export const comboboxStates: ComponentStates<ComboboxStateId> = {
   ],
 };
 
+export type FileUploadStateId =
+  | "default"
+  | "hover"
+  | "focus-visible"
+  | "drag-over"
+  | "loading"
+  | "filled"
+  | "error"
+  | "success"
+  | "disabled"
+  | "long-content";
+
+export const fileUploadStates: ComponentStates<FileUploadStateId> = {
+  name: "File Upload",
+  shown: [
+    {
+      id: "default",
+      note: "Choosing comes first, because it works for everyone. The rules are visible before anyone picks a file.",
+    },
+    {
+      id: "hover",
+      note: "A stronger border around the whole area, because the whole area can be clicked.",
+    },
+    {
+      id: "focus-visible",
+      note: "The ring surrounds the full area. Enter or Space opens the file picker.",
+    },
+    {
+      id: "drag-over",
+      note: "Fill and a solid border say that letting go here will work.",
+    },
+    {
+      id: "loading",
+      note: "A number and a bar, because uploads can be slow. Cancel is always in reach.",
+    },
+    {
+      id: "filled",
+      name: "File attached",
+      note: "A file saved earlier. The name and size confirm that it is the right one.",
+    },
+    {
+      id: "error",
+      note: "A wrong file never gets attached, and the message says what to choose. A failed upload keeps the file, so trying again takes one click.",
+    },
+    {
+      id: "success",
+      note: "Shown right after an upload, when people want to know that it worked.",
+    },
+    {
+      id: "disabled",
+      note: "The help text says what to do first, so the area is not a dead end.",
+    },
+    {
+      id: "long-content",
+      note: "Long names shorten in the middle, so the file type stays visible.",
+    },
+  ],
+  leftOut: [
+    {
+      id: "pressed",
+      reason:
+        "Pressing opens the file picker right away, and the picker covers the page.",
+    },
+    {
+      id: "open",
+      reason: "The file picker belongs to the device, so its look is not ours.",
+    },
+    {
+      id: "empty",
+      reason: "No file yet is the default state.",
+    },
+  ],
+};
+
 /** In the order the picker lists them. */
 export const componentStates = {
   button: buttonStates,
   "text-field": textFieldStates,
   combobox: comboboxStates,
+  "file-upload": fileUploadStates,
 };
 
 export type ComponentId = keyof typeof componentStates;

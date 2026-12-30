@@ -5,12 +5,14 @@ import {
   ComponentView,
 } from "@/components/lab/component-picker";
 import { ContrastSummary } from "@/components/lab/contrast-summary";
+import { FileUploadSpecimen } from "@/components/lab/file-upload-specimen";
 import { LabProvider } from "@/components/lab/lab-provider";
 import { StateLedger } from "@/components/lab/state-ledger";
 import { TextFieldSpecimen } from "@/components/lab/text-field-specimen";
 import { TokenPanel } from "@/components/lab/token-panel";
 import { TryButton } from "@/components/lab/try-button";
 import { TryCombobox } from "@/components/lab/try-combobox";
+import { TryFileUpload } from "@/components/lab/try-file-upload";
 import { TryTextField } from "@/components/lab/try-text-field";
 import { componentStates } from "@/content/states";
 import styles from "./page.module.css";
@@ -65,6 +67,17 @@ export default function Page() {
                     component={componentStates.combobox}
                     renderSpecimen={(state) => (
                       <ComboboxSpecimen state={state} />
+                    )}
+                  />
+                </div>
+              ),
+              "file-upload": (
+                <div className={styles.view}>
+                  <TryFileUpload />
+                  <StateLedger
+                    component={componentStates["file-upload"]}
+                    renderSpecimen={(state) => (
+                      <FileUploadSpecimen state={state} />
                     )}
                   />
                 </div>

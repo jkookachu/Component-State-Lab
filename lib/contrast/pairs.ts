@@ -2,6 +2,7 @@ import type {
   ButtonStateId,
   ComboboxStateId,
   ComponentId,
+  FileUploadStateId,
   StateId,
   TextFieldStateId,
 } from "@/content/states";
@@ -247,10 +248,117 @@ export const comboboxPairs: readonly ContrastPair<ComboboxStateId>[] = [
   },
 ];
 
+const everyFileUploadState: readonly FileUploadStateId[] = [
+  "default",
+  "hover",
+  "focus-visible",
+  "drag-over",
+  "loading",
+  "filled",
+  "error",
+  "success",
+  "long-content",
+];
+
+export const fileUploadPairs: readonly ContrastPair<FileUploadStateId>[] = [
+  {
+    name: "Label and file name on the page",
+    foreground: "text",
+    background: "surface",
+    minimum: TEXT_MINIMUM,
+    states: everyFileUploadState,
+  },
+  {
+    name: "Help text on the page",
+    foreground: "textMuted",
+    background: "surface",
+    minimum: TEXT_MINIMUM,
+    states: everyFileUploadState,
+  },
+  {
+    name: '"Choose a file" on the page',
+    foreground: "accent",
+    background: "surface",
+    minimum: TEXT_MINIMUM,
+    states: ["default", "hover", "focus-visible", "error"],
+  },
+  {
+    name: '"Choose a file" while dragging',
+    foreground: "accent",
+    background: "accentSubtle",
+    minimum: TEXT_MINIMUM,
+    states: ["drag-over"],
+  },
+  {
+    name: "Other text while dragging",
+    foreground: "text",
+    background: "accentSubtle",
+    minimum: TEXT_MINIMUM,
+    states: ["drag-over"],
+  },
+  {
+    name: "Drop area border while dragging",
+    foreground: "accent",
+    background: "surface",
+    minimum: GRAPHIC_MINIMUM,
+    states: ["drag-over"],
+  },
+  {
+    name: "Border on the page",
+    foreground: "border",
+    background: "surface",
+    minimum: GRAPHIC_MINIMUM,
+    states: [
+      "default",
+      "focus-visible",
+      "loading",
+      "filled",
+      "error",
+      "long-content",
+    ],
+  },
+  {
+    name: "Border on hover",
+    foreground: "borderHover",
+    background: "surface",
+    minimum: GRAPHIC_MINIMUM,
+    states: ["hover"],
+  },
+  {
+    name: "Focus ring on the page",
+    foreground: "focusRing",
+    background: "surface",
+    minimum: GRAPHIC_MINIMUM,
+    states: ["focus-visible"],
+  },
+  {
+    name: "Progress bar on its track",
+    foreground: "accent",
+    background: "disabledSurface",
+    minimum: GRAPHIC_MINIMUM,
+    states: ["loading"],
+  },
+  {
+    name: "Error message on the page",
+    foreground: "danger",
+    background: "surface",
+    minimum: TEXT_MINIMUM,
+    states: ["error"],
+  },
+  {
+    name: "Success message on the page",
+    foreground: "success",
+    background: "surface",
+    minimum: TEXT_MINIMUM,
+    states: ["success"],
+  },
+];
+
 export const pairsByComponent: Record<ComponentId, readonly ContrastPair[]> = {
   button: buttonPairs,
   "text-field": textFieldPairs,
   combobox: comboboxPairs,
+  "file-upload": fileUploadPairs,
 };
 
 /** Used to choose colors, so a fix or a surprise holds for every component. */
