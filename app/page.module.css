@@ -26,7 +26,7 @@
   padding-block: 0.5rem 4rem;
 }
 
-.main {
+.view {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   gap: 2.5rem;
@@ -38,7 +38,7 @@
 
 .controls {
   display: grid;
-  gap: 1.5rem;
+  gap: 1.25rem;
 }
 
 .contrast {
@@ -77,6 +77,13 @@
     margin-inline: -0.375rem;
     padding: 0 0.375rem 1rem;
     overflow-y: auto;
+    /* A shadow at the bottom edge while there is more to scroll to. The first
+       layer scrolls with the content and covers it at the end. */
+    background:
+      linear-gradient(var(--lab-page), var(--lab-page)) bottom / 100% 1rem
+        no-repeat local,
+      linear-gradient(transparent, rgb(28 29 27 / 0.18)) bottom / 100% 0.75rem
+        no-repeat scroll;
   }
 
   .contrast {

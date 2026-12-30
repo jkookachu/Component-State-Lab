@@ -1,7 +1,7 @@
 "use client";
 
 import { useId } from "react";
-import { buttonPairs } from "@/lib/contrast/pairs";
+import { allPairs } from "@/lib/contrast/pairs";
 import { surpriseTokens } from "@/lib/contrast/surprise";
 import { fonts } from "@/lib/tokens/css";
 import {
@@ -80,7 +80,7 @@ export function TokenPanel() {
         <button
           type="button"
           className={controls.action}
-          onClick={() => setTokens(surpriseTokens(buttonPairs))}
+          onClick={() => setTokens(surpriseTokens(allPairs))}
         >
           Surprise me
         </button>

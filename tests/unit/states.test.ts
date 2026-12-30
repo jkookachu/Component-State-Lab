@@ -1,7 +1,7 @@
 import { describe, expect, test } from "vitest";
-import { buttonStates, stateNames } from "@/content/states";
+import { componentStates, stateNames } from "@/content/states";
 
-describe.each([buttonStates])("$name states", (component) => {
+describe.each(Object.values(componentStates))("$name states", (component) => {
   const shown = component.shown.map(({ id }) => id);
   const leftOut = component.leftOut.map(({ id }) => id);
 

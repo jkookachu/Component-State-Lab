@@ -7,8 +7,9 @@ import {
   useState,
   type ReactNode,
 } from "react";
+import type { ComponentId } from "@/content/states";
 import { findFailures, type ContrastFailure } from "@/lib/contrast/check";
-import { buttonPairs } from "@/lib/contrast/pairs";
+import { pairsByComponent } from "@/lib/contrast/pairs";
 import { tokensToCss } from "@/lib/tokens/css";
 import { defaultTokens, type Theme, type Tokens } from "@/lib/tokens/tokens";
 import { useMediaQuery } from "./use-media-query";
@@ -28,6 +29,12 @@ type ViewState = {
   setView: (view: ThemeView) => void;
 };
 
+type ComponentState = {
+  component: ComponentId;
+  setComponent: (component: ComponentId) => void;
+};
+
+const ComponentContext = createContext<ComponentState | null>(null);
 const TokenContext = createContext<TokenState | null>(null);
 const ViewContext = createContext<ViewState | null>(null);
 
@@ -37,14 +44,19 @@ const ViewContext = createContext<ViewState | null>(null);
  * the style element. Specimens react through CSS variables alone.
  */
 export function LabProvider({ children }: { children: ReactNode }) {
+  const [component, setComponent] = useState<ComponentId>("button");
   const [tokens, setTokens] = useState(defaultTokens);
   const [chosen, setView] = useState<ThemeView | null>(null);
   const isNarrow = useMediaQuery("(max-width: 63.99rem)");
 
   const { accent, neutral } = tokens;
   const failures = useMemo(
-    () => findFailures(buttonPairs, { accent, neutral }),
-    [accent, neutral],
+    () => findFailures(pairsByComponent[component], { accent, neutral }),
+    [component, accent, neutral],
+  );
+  const componentState = useMemo(
+    () => ({ component, setComponent }),
+    [component],
   );
   const tokenState = useMemo(
     () => ({ tokens, setTokens, failures }),
@@ -56,13 +68,21 @@ export function LabProvider({ children }: { children: ReactNode }) {
   );
 
   return (
-    <TokenContext value={tokenState}>
-      <ViewContext value={viewState}>
-        <style dangerouslySetInnerHTML={{ __html: tokensToCss(tokens) }} />
-        {children}
-      </ViewContext>
-    </TokenContext>
+    <ComponentContext value={componentState}>
+      <TokenContext value={tokenState}>
+        <ViewContext value={viewState}>
+          <style dangerouslySetInnerHTML={{ __html: tokensToCss(tokens) }} />
+          {children}
+        </ViewContext>
+      </TokenContext>
+    </ComponentContext>
   );
+}
+
+export function useComponent(): ComponentState {
+  const state = useContext(ComponentContext);
+  if (!state) throw new Error("useComponent needs a LabProvider above it.");
+  return state;
 }
 
 export function useTokens(): TokenState {

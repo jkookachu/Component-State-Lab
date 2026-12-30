@@ -55,6 +55,7 @@
   flex-wrap: wrap;
   align-items: center;
   gap: 0.625rem;
+  width: 100%;
   min-width: 0;
 }
 

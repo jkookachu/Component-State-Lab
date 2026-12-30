@@ -32,10 +32,10 @@ export function StateLedger<Shown extends StateId>({
         </div>
 
         <ul className={styles.ledger} role="list">
-          {component.shown.map(({ id, note }) => (
+          {component.shown.map(({ id, note, name }) => (
             <li key={id} className={styles.row} data-state={id}>
               <div className={styles.text}>
-                <h3>{stateNames[id]}</h3>
+                <h3>{name ?? stateNames[id]}</h3>
                 <p>{note}</p>
               </div>
               {themes.map((theme) => (

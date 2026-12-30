@@ -1,4 +1,9 @@
-import type { ButtonStateId, StateId } from "@/content/states";
+import type {
+  ButtonStateId,
+  ComponentId,
+  StateId,
+  TextFieldStateId,
+} from "@/content/states";
 import type { ColorName } from "@/lib/tokens/derive-colors";
 import { GRAPHIC_MINIMUM, TEXT_MINIMUM } from "./ratio";
 
@@ -106,3 +111,75 @@ export const buttonPairs: readonly ContrastPair<ButtonStateId>[] = [
     states: ["focus-visible"],
   },
 ];
+
+const everyTextFieldState: readonly TextFieldStateId[] = [
+  "default",
+  "hover",
+  "focus-visible",
+  "filled",
+  "loading",
+  "error",
+  "success",
+  "long-content",
+];
+
+export const textFieldPairs: readonly ContrastPair<TextFieldStateId>[] = [
+  {
+    name: "Label and value on the page",
+    foreground: "text",
+    background: "surface",
+    minimum: TEXT_MINIMUM,
+    states: everyTextFieldState,
+  },
+  {
+    name: "Help text on the page",
+    foreground: "textMuted",
+    background: "surface",
+    minimum: TEXT_MINIMUM,
+    states: everyTextFieldState,
+  },
+  {
+    name: "Field border on the page",
+    foreground: "border",
+    background: "surface",
+    minimum: GRAPHIC_MINIMUM,
+    states: ["default", "focus-visible", "filled", "loading", "long-content"],
+  },
+  {
+    name: "Field border on hover",
+    foreground: "borderHover",
+    background: "surface",
+    minimum: GRAPHIC_MINIMUM,
+    states: ["hover"],
+  },
+  {
+    name: "Focus ring on the page",
+    foreground: "focusRing",
+    background: "surface",
+    minimum: GRAPHIC_MINIMUM,
+    states: ["focus-visible"],
+  },
+  {
+    name: "Error message on the page",
+    foreground: "danger",
+    background: "surface",
+    minimum: TEXT_MINIMUM,
+    states: ["error"],
+  },
+  {
+    name: "Success message on the page",
+    foreground: "success",
+    background: "surface",
+    minimum: TEXT_MINIMUM,
+    states: ["success"],
+  },
+];
+
+export const pairsByComponent: Record<ComponentId, readonly ContrastPair[]> = {
+  button: buttonPairs,
+  "text-field": textFieldPairs,
+};
+
+/** Used to choose colors, so a fix or a surprise holds for every component. */
+export const allPairs: readonly ContrastPair[] =
+  Object.values(pairsByComponent).flat();

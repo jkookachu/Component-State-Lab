@@ -5,6 +5,9 @@ import type { NeutralTone, Theme } from "./tokens";
 export type Colors = {
   surface: string;
   text: string;
+  textMuted: string;
+  border: string;
+  borderHover: string;
   accent: string;
   accentHover: string;
   accentPressed: string;
@@ -12,6 +15,8 @@ export type Colors = {
   accentSubtlePressed: string;
   onAccent: string;
   focusRing: string;
+  danger: string;
+  success: string;
   disabledSurface: string;
   disabledText: string;
 };
@@ -36,6 +41,9 @@ const lightness = {
   light: {
     surface: 0.99,
     text: 0.23,
+    textMuted: 0.49,
+    border: 0.6,
+    borderHover: 0.36,
     subtle: 0.955,
     subtlePressed: 0.93,
     disabledSurface: 0.925,
@@ -44,12 +52,27 @@ const lightness = {
   dark: {
     surface: 0.2,
     text: 0.95,
+    textMuted: 0.73,
+    border: 0.56,
+    borderHover: 0.82,
     subtle: 0.255,
     subtlePressed: 0.29,
     disabledSurface: 0.285,
     disabledText: 0.58,
   },
 } as const;
+
+/** Meaning stays put: error is red and success is green under any accent. */
+const feedback: Record<Theme, { danger: string; success: string }> = {
+  light: {
+    danger: oklchToHex({ l: 0.51, c: 0.19, h: 27 }),
+    success: oklchToHex({ l: 0.48, c: 0.12, h: 150 }),
+  },
+  dark: {
+    danger: oklchToHex({ l: 0.76, c: 0.13, h: 24 }),
+    success: oklchToHex({ l: 0.79, c: 0.14, h: 152 }),
+  },
+};
 
 function pickLabel(fill: string) {
   return contrastRatio("#ffffff", fill) >= contrastRatio("#000000", fill)
@@ -113,6 +136,9 @@ export function deriveColors(
         ? "#ffffff"
         : gray(levels.surface),
     text: gray(levels.text),
+    textMuted: gray(levels.textMuted),
+    border: gray(levels.border),
+    borderHover: gray(levels.borderHover),
     accent: accentOut,
     accentHover: step(HOVER_STEP),
     accentPressed: step(PRESSED_STEP),
@@ -120,6 +146,7 @@ export function deriveColors(
     accentSubtlePressed: tint(levels.subtlePressed, 0.35, 0.045),
     onAccent,
     focusRing: accentOut,
+    ...feedback[theme],
     disabledSurface: gray(levels.disabledSurface),
     disabledText: gray(levels.disabledText),
   };

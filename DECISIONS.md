@@ -36,3 +36,13 @@ Choices the spec did not cover, or where two parts of it disagreed. Format: what
 - **The contrast result is pinned to the bottom of the panel.** Alternative: let it scroll with the controls. It is on screen at first load, before any scrolling.
 - **Reset returns to Studio.** Alternative: back to the last preset picked. One predictable starting point is easier to trust.
 - **"Try it" follows the theme choice, and stays light when both are shown.** Alternative: two live copies. One interactive component is clearer for keyboard users.
+
+## Phase 3, Text Field
+
+- **Help text sits above the field, messages below it.** Alternative: both below. Autofill menus and phone keyboards cover what is below, and an error should not push the help away.
+- **Leaving an untouched field is not an error.** Alternative: strict validation on every blur. Tabbing past a field is not a mistake.
+- **One message at a time: checking, then error, then success.** Alternative: stack them. Two messages would compete, and the old one is out of date anyway.
+- **Error is always red and success always green, under any accent.** Alternative: derive them too. Meaning should not change with branding.
+- **The spinner sits beside its message, not inside the field.** Alternative: at the end of the input. It never covers a long value.
+- **Badges judge the component on screen, but "Fix it" and "Surprise me" satisfy all of them.** Alternative: only the current one. A fix would break again after switching components.
+- **Only the chosen component is mounted.** Alternative: hide the others with CSS. Fewer elements, and no hidden copies for assistive technology to find.

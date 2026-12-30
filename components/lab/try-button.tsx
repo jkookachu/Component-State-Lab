@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { Button } from "@/components/specimens/button/button";
-import { useThemeView } from "./lab-provider";
+import { TryIt } from "./try-it";
 import styles from "./try-it.module.css";
 
 const SAVE_TIME_MS = 2000;
@@ -16,7 +16,6 @@ function savedMessage(action: Action, extraClicks: number) {
 }
 
 export function TryButton() {
-  const { view } = useThemeView();
   const [pending, setPending] = useState<Action | null>(null);
   const [message, setMessage] = useState("");
   const extraClicks = useRef(0);
@@ -42,52 +41,49 @@ export function TryButton() {
   }
 
   return (
-    <section aria-labelledby="try-heading">
-      <h2 id="try-heading">Try it</h2>
+    <TryIt
+      caption={
+        <>
+          <span hidden={message !== ""}>
+            {pending
+              ? "Keep clicking. It only saves once."
+              : "Save something, then click again while it loads."}
+          </span>
+          <span role="status">{message}</span>
+        </>
+      }
+    >
       <div
-        className={`${styles.stage} specimen-surface`}
-        data-theme={view === "dark" ? "dark" : "light"}
+        className={styles.controls}
+        // Button swallows clicks while loading, so count them on the way in.
+        onClickCapture={(event) => {
+          const target = event.target;
+          if (target instanceof Element && target.closest("[data-loading]")) {
+            extraClicks.current += 1;
+          }
+        }}
       >
-        <div
-          className={styles.controls}
-          // Button swallows clicks while loading, so count them on the way in.
-          onClickCapture={(event) => {
-            const target = event.target;
-            if (target instanceof Element && target.closest("[data-loading]")) {
-              extraClicks.current += 1;
-            }
-          }}
+        <Button
+          loading={pending === "changes"}
+          loadingText="Saving changes"
+          disabled={pending === "draft"}
+          onClick={() => save("changes")}
         >
-          <Button
-            loading={pending === "changes"}
-            loadingText="Saving changes"
-            disabled={pending === "draft"}
-            onClick={() => save("changes")}
-          >
-            Save changes
-          </Button>
-          <Button
-            variant="secondary"
-            loading={pending === "draft"}
-            loadingText="Saving draft"
-            disabled={pending === "changes"}
-            onClick={() => save("draft")}
-          >
-            Save draft
-          </Button>
-          <Button variant="quiet" onClick={cancel}>
-            Cancel
-          </Button>
-        </div>
+          Save changes
+        </Button>
+        <Button
+          variant="secondary"
+          loading={pending === "draft"}
+          loadingText="Saving draft"
+          disabled={pending === "changes"}
+          onClick={() => save("draft")}
+        >
+          Save draft
+        </Button>
+        <Button variant="quiet" onClick={cancel}>
+          Cancel
+        </Button>
       </div>
-      <p className={styles.caption}>
-        <span className={styles.hint} hidden={message !== ""}>
-          {pending
-            ? "Keep clicking. It only saves once."
-            : "Save something, then click again while it loads."}
-        </span>
-        <span role="status">{message}</span>
-      </p>
-    </section>
+    </TryIt>
   );
 }

@@ -1,10 +1,16 @@
 import { ButtonSpecimen } from "@/components/lab/button-specimen";
+import {
+  ComponentPicker,
+  ComponentView,
+} from "@/components/lab/component-picker";
 import { ContrastSummary } from "@/components/lab/contrast-summary";
 import { LabProvider } from "@/components/lab/lab-provider";
 import { StateLedger } from "@/components/lab/state-ledger";
+import { TextFieldSpecimen } from "@/components/lab/text-field-specimen";
 import { TokenPanel } from "@/components/lab/token-panel";
 import { TryButton } from "@/components/lab/try-button";
-import { buttonStates } from "@/content/states";
+import { TryTextField } from "@/components/lab/try-text-field";
+import { componentStates } from "@/content/states";
 import styles from "./page.module.css";
 
 const REPO_URL = "https://github.com/jkookachu/Component-State-Lab";
@@ -20,22 +26,37 @@ export default function Page() {
       <div className={styles.layout}>
         <aside className={styles.panel} aria-label="Controls">
           <div className={styles.controls}>
-            {/* The component picker arrives with the next component. */}
-            <div>
-              <h2>Component</h2>
-              <p>{buttonStates.name}</p>
-            </div>
+            <ComponentPicker />
             <TokenPanel />
           </div>
           <div className={styles.contrast}>
             <ContrastSummary />
           </div>
         </aside>
-        <main className={styles.main}>
-          <TryButton />
-          <StateLedger
-            component={buttonStates}
-            renderSpecimen={(state) => <ButtonSpecimen state={state} />}
+        <main>
+          <ComponentView
+            views={{
+              button: (
+                <div className={styles.view}>
+                  <TryButton />
+                  <StateLedger
+                    component={componentStates.button}
+                    renderSpecimen={(state) => <ButtonSpecimen state={state} />}
+                  />
+                </div>
+              ),
+              "text-field": (
+                <div className={styles.view}>
+                  <TryTextField />
+                  <StateLedger
+                    component={componentStates["text-field"]}
+                    renderSpecimen={(state) => (
+                      <TextFieldSpecimen state={state} />
+                    )}
+                  />
+                </div>
+              ),
+            }}
           />
         </main>
       </div>

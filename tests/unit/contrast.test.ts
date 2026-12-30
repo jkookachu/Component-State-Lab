@@ -5,14 +5,14 @@ import {
   nearestPassingAccent,
   worstFailureIn,
 } from "@/lib/contrast/check";
-import { buttonPairs } from "@/lib/contrast/pairs";
+import { allPairs, buttonPairs, textFieldPairs } from "@/lib/contrast/pairs";
 import { contrastRatio, formatRatio } from "@/lib/contrast/ratio";
 import { surpriseTokens } from "@/lib/contrast/surprise";
 import { hexToOklch, oklchToHex } from "@/lib/tokens/color";
 import { neutralTones, presetIds, presets, ranges } from "@/lib/tokens/tokens";
 
 const passes = (choice: Parameters<typeof findFailures>[1]) =>
-  findFailures(buttonPairs, choice).length === 0;
+  findFailures(allPairs, choice).length === 0;
 
 describe("contrastRatio", () => {
   test.each([
@@ -34,7 +34,7 @@ describe("contrastRatio", () => {
 
 describe("findFailures", () => {
   test.each(presetIds)("the %s preset passes", (id) => {
-    expect(findFailures(buttonPairs, presets[id].tokens)).toEqual([]);
+    expect(findFailures(allPairs, presets[id].tokens)).toEqual([]);
   });
 
   test("a light accent fails in light, worst first, in plain words", () => {
@@ -60,6 +60,19 @@ describe("findFailures", () => {
     );
   });
 
+  test("only the focus ring of Text Field depends on the accent", () => {
+    for (const accent of ["#ffff00", "#000000", "#ff0000", "#ffffff"]) {
+      for (const neutral of neutralTones) {
+        for (const { pair } of findFailures(textFieldPairs, {
+          accent,
+          neutral,
+        })) {
+          expect(pair.name).toBe("Focus ring on the page");
+        }
+      }
+    }
+  });
+
   test("never judges the disabled state", () => {
     const failures = findFailures(buttonPairs, {
       accent: "#ffff00",
@@ -76,7 +89,7 @@ describe("nearestPassingAccent", () => {
       for (const l of [0, 0.3, 0.7, 1]) {
         for (let h = 0; h < 360; h += 45) {
           const accent = oklchToHex({ l, c: 0.12, h });
-          const fixed = nearestPassingAccent(buttonPairs, { accent, neutral });
+          const fixed = nearestPassingAccent(allPairs, { accent, neutral });
           expect(fixed, `${accent} ${neutral}`).not.toBeNull();
           expect(passes({ accent: fixed ?? "", neutral })).toBe(true);
           if (l === 0.3 || l === 0.7) {
@@ -118,7 +131,7 @@ test("surprise me only makes passing, in-range tokens, and varies them", () => {
   };
   const accents = new Set<string>();
   for (let i = 0; i < 200; i += 1) {
-    const tokens = surpriseTokens(buttonPairs, random);
+    const tokens = surpriseTokens(allPairs, random);
     accents.add(tokens.accent);
     expect(passes(tokens)).toBe(true);
     for (const key of ["radius", "borderWidth", "motion"] as const) {

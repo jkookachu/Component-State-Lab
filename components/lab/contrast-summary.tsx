@@ -6,7 +6,7 @@ import {
   nearestPassingAccent,
   type ContrastFailure,
 } from "@/lib/contrast/check";
-import { buttonPairs } from "@/lib/contrast/pairs";
+import { allPairs } from "@/lib/contrast/pairs";
 import styles from "./contrast-summary.module.css";
 import controls from "./controls.module.css";
 import { useTokens } from "./lab-provider";
@@ -57,7 +57,7 @@ export function ContrastSummary() {
   const suggestion = useMemo(
     () =>
       failures.length > 0
-        ? nearestPassingAccent(buttonPairs, { accent, neutral })
+        ? nearestPassingAccent(allPairs, { accent, neutral })
         : null,
     [failures, accent, neutral],
   );

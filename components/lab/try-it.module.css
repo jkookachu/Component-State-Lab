@@ -17,3 +17,10 @@
   margin-top: 0.75rem;
   color: var(--lab-text-muted);
 }
+
+/* Tall enough for a one-line message, so the page holds still. */
+.field {
+  width: 100%;
+  max-width: 20rem;
+  min-height: 8.5rem;
+}
