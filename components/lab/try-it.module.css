@@ -1,0 +1,19 @@
+.stage {
+  display: flex;
+  justify-content: center;
+  padding: 2.5rem 1rem;
+}
+
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+}
+
+.caption {
+  min-height: 1.5rem;
+  margin-top: 0.75rem;
+  color: var(--lab-text-muted);
+}

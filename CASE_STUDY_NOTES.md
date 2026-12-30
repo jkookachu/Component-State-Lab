@@ -4,10 +4,10 @@ Captured while building, because they are hard to reconstruct later.
 
 ## Grid layouts considered
 
-Mockups are in `docs/case-study/`. The rejected direction gets marked here once one is chosen.
+Mockups are in `docs/case-study/`.
 
-- **A, Gallery:** `grid-a-gallery-desktop.png`, `grid-a-gallery-mobile.png`
-- **B, Ledger:** `grid-b-ledger-desktop.png`, `grid-b-ledger-mobile.png`
+- **A, Gallery (rejected):** `grid-a-gallery-desktop.png`, `grid-a-gallery-mobile.png`
+- **B, Ledger (chosen):** `grid-b-ledger-desktop.png`, `grid-b-ledger-mobile.png`
 
 ## AI suggestions overridden, with before and after
 
