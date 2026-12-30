@@ -10,4 +10,7 @@ vi.stubGlobal("matchMedia", (query: string) => ({
   removeEventListener: () => {},
 }));
 
+// jsdom has no layout, so there is nothing to scroll.
+Element.prototype.scrollIntoView = vi.fn();
+
 afterEach(cleanup);

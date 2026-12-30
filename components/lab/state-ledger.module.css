@@ -154,7 +154,16 @@
 
 [data-view="light"] .band,
 [data-view="dark"] .band {
-  grid-column-end: -1;
+  grid-column: 1 / -1;
+}
+
+/* In the full ledger, one theme fills both theme columns. */
+@container (min-width: 60rem) {
+  [data-view="light"] .band,
+  [data-view="dark"] .band,
+  [data-view="dark"] .columns [data-column="dark"] {
+    grid-column: 2 / -1;
+  }
 }
 
 @media (max-width: 63.99rem) {
@@ -163,6 +172,6 @@
   }
 
   [data-view="auto"] .band {
-    grid-column-end: -1;
+    grid-column: 1 / -1;
   }
 }

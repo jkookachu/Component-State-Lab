@@ -46,3 +46,17 @@ Choices the spec did not cover, or where two parts of it disagreed. Format: what
 - **The spinner sits beside its message, not inside the field.** Alternative: at the end of the input. It never covers a long value.
 - **Badges judge the component on screen, but "Fix it" and "Surprise me" satisfy all of them.** Alternative: only the current one. A fix would break again after switching components.
 - **Only the chosen component is mounted.** Alternative: hide the others with CSS. Fewer elements, and no hidden copies for assistive technology to find.
+
+## Phase 3, Combobox
+
+- **The page opens on Combobox, while the picker keeps the simplest component first.** Alternative: move Combobox to the top of the list. The spec asks for this first view, and the list still reads from simple to complex.
+- **Combobox lists options and reports text. Filtering or fetching belongs to the page that uses it.** Alternative: filter inside. The same component then works with a short list or a server.
+- **Focus alone does not open the list. A click, typing, or an arrow key does.** Alternative: open on focus. Tabbing through a form should not make lists jump open.
+- **No option is active until someone moves to one.** Alternative: highlight the first match. Enter could then pick something nobody chose.
+- **Leaving with unfinished text puts back the last choice.** Alternative: keep the text and show an error. The field can only hold a real option, so it never shows an answer it does not have.
+- **Escape closes the list and keeps the text. A second Escape clears the field.** Alternative: clear at once. The first press should never lose work.
+- **The active option is a solid accent fill, and the choice is a check with bold text.** Alternative: a pale tint. A tint is about 1.1:1 against the page, so the keyboard position would be hard to see.
+- **Earlier results stay up while new ones load.** Alternative: swap in a loading row on every key press, which makes the list blink.
+- **A failed load does not mark the field invalid, and offers "Try again".** Alternative: a red border. The visitor did nothing wrong. A wrong answer still sets `aria-invalid`.
+- **Broad searches answer more slowly in the demo.** Alternative: one fixed delay. Answers can then arrive out of order, which is the case the component has to survive.
+- **Combobox repeats some Text Field styles.** Alternative: a shared file. Each component can be copied on its own.

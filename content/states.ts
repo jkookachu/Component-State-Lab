@@ -174,10 +174,86 @@ export const textFieldStates: ComponentStates<TextFieldStateId> = {
   ],
 };
 
+export type ComboboxStateId =
+  | "default"
+  | "hover"
+  | "focus-visible"
+  | "filled"
+  | "open"
+  | "loading"
+  | "empty"
+  | "error"
+  | "disabled"
+  | "long-content";
+
+export const comboboxStates: ComponentStates<ComboboxStateId> = {
+  name: "Combobox",
+  shown: [
+    {
+      id: "default",
+      note: "Looks like a text field, because you can type in it. The arrow says there is also a list.",
+    },
+    {
+      id: "hover",
+      note: "The same border change as Text Field. The two sit side by side in forms.",
+    },
+    {
+      id: "focus-visible",
+      note: "Focus alone does not open the list, so tabbing through a form stays calm.",
+    },
+    {
+      id: "filled",
+      name: "Selected",
+      note: "Reads as an answer. Unfinished typing goes back to this when you leave.",
+    },
+    {
+      id: "open",
+      note: "The solid row is where the arrow keys are. The check is the current choice. They can differ, so they look different.",
+    },
+    {
+      id: "loading",
+      note: "Says what is loading. After the first search, earlier results stay up so the list does not blink.",
+    },
+    {
+      id: "empty",
+      note: "Repeats what was typed, so a typo is easy to spot.",
+    },
+    {
+      id: "error",
+      note: "The load failed, not the visitor. The border stays calm, the text stays put, and one button tries again.",
+    },
+    {
+      id: "disabled",
+      note: "The arrow fades with the value. The label and the reason it is off stay readable.",
+    },
+    {
+      id: "long-content",
+      note: "Options wrap, because the end of a name can be what tells two apart. The field itself uses an ellipsis.",
+    },
+  ],
+  leftOut: [
+    {
+      id: "pressed",
+      reason:
+        "Pressing the field opens the list, so open is the state to design.",
+    },
+    {
+      id: "drag-over",
+      reason: "Combobox takes a choice from a list. File Upload takes files.",
+    },
+    {
+      id: "success",
+      reason:
+        "Every option in the list is valid, so choosing one needs no confirmation.",
+    },
+  ],
+};
+
 /** In the order the picker lists them. */
 export const componentStates = {
   button: buttonStates,
   "text-field": textFieldStates,
+  combobox: comboboxStates,
 };
 
 export type ComponentId = keyof typeof componentStates;

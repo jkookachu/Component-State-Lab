@@ -1,5 +1,6 @@
 import type {
   ButtonStateId,
+  ComboboxStateId,
   ComponentId,
   StateId,
   TextFieldStateId,
@@ -175,9 +176,81 @@ export const textFieldPairs: readonly ContrastPair<TextFieldStateId>[] = [
   },
 ];
 
+const everyComboboxState: readonly ComboboxStateId[] = [
+  "default",
+  "hover",
+  "focus-visible",
+  "filled",
+  "open",
+  "loading",
+  "empty",
+  "error",
+  "long-content",
+];
+
+export const comboboxPairs: readonly ContrastPair<ComboboxStateId>[] = [
+  {
+    name: "Label, value, and options on the page",
+    foreground: "text",
+    background: "surface",
+    minimum: TEXT_MINIMUM,
+    states: everyComboboxState,
+  },
+  {
+    name: "Help text on the page",
+    foreground: "textMuted",
+    background: "surface",
+    minimum: TEXT_MINIMUM,
+    states: everyComboboxState,
+  },
+  {
+    name: "Active option label on the accent",
+    foreground: "onAccent",
+    background: "accent",
+    minimum: TEXT_MINIMUM,
+    states: ["open", "long-content"],
+  },
+  {
+    name: "Active option on the page",
+    foreground: "accent",
+    background: "surface",
+    minimum: GRAPHIC_MINIMUM,
+    states: ["open", "long-content"],
+  },
+  {
+    name: "Field and list borders on the page",
+    foreground: "border",
+    background: "surface",
+    minimum: GRAPHIC_MINIMUM,
+    states: everyComboboxState.filter((state) => state !== "hover"),
+  },
+  {
+    name: "Field border on hover",
+    foreground: "borderHover",
+    background: "surface",
+    minimum: GRAPHIC_MINIMUM,
+    states: ["hover"],
+  },
+  {
+    name: "Focus ring on the page",
+    foreground: "focusRing",
+    background: "surface",
+    minimum: GRAPHIC_MINIMUM,
+    states: ["focus-visible", "open", "loading", "empty", "long-content"],
+  },
+  {
+    name: "Error message on the page",
+    foreground: "danger",
+    background: "surface",
+    minimum: TEXT_MINIMUM,
+    states: ["error"],
+  },
+];
+
 export const pairsByComponent: Record<ComponentId, readonly ContrastPair[]> = {
   button: buttonPairs,
   "text-field": textFieldPairs,
+  combobox: comboboxPairs,
 };
 
 /** Used to choose colors, so a fix or a surprise holds for every component. */

@@ -1,4 +1,5 @@
 import { ButtonSpecimen } from "@/components/lab/button-specimen";
+import { ComboboxSpecimen } from "@/components/lab/combobox-specimen";
 import {
   ComponentPicker,
   ComponentView,
@@ -9,6 +10,7 @@ import { StateLedger } from "@/components/lab/state-ledger";
 import { TextFieldSpecimen } from "@/components/lab/text-field-specimen";
 import { TokenPanel } from "@/components/lab/token-panel";
 import { TryButton } from "@/components/lab/try-button";
+import { TryCombobox } from "@/components/lab/try-combobox";
 import { TryTextField } from "@/components/lab/try-text-field";
 import { componentStates } from "@/content/states";
 import styles from "./page.module.css";
@@ -52,6 +54,17 @@ export default function Page() {
                     component={componentStates["text-field"]}
                     renderSpecimen={(state) => (
                       <TextFieldSpecimen state={state} />
+                    )}
+                  />
+                </div>
+              ),
+              combobox: (
+                <div className={styles.view}>
+                  <TryCombobox />
+                  <StateLedger
+                    component={componentStates.combobox}
+                    renderSpecimen={(state) => (
+                      <ComboboxSpecimen state={state} />
                     )}
                   />
                 </div>

@@ -35,6 +35,7 @@ test.beforeEach(async ({ page }) => {
   // Turns transitions off, so styles can be read right away.
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto("/");
+  await page.getByRole("radio", { name: "Button" }).check();
 });
 
 test.describe("grid specimens match the live component", () => {

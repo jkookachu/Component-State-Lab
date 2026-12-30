@@ -44,7 +44,7 @@ const ViewContext = createContext<ViewState | null>(null);
  * the style element. Specimens react through CSS variables alone.
  */
 export function LabProvider({ children }: { children: ReactNode }) {
-  const [component, setComponent] = useState<ComponentId>("button");
+  const [component, setComponent] = useState<ComponentId>("combobox");
   const [tokens, setTokens] = useState(defaultTokens);
   const [chosen, setView] = useState<ThemeView | null>(null);
   const isNarrow = useMediaQuery("(max-width: 63.99rem)");

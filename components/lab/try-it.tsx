@@ -8,8 +8,11 @@ import styles from "./try-it.module.css";
 export function TryIt({
   children,
   caption,
+  control,
 }: {
   children: ReactNode;
+  /** The lab's own control for the demo. Sits outside the specimen surface. */
+  control?: ReactNode;
   caption: ReactNode;
 }) {
   const { view } = useThemeView();
@@ -22,7 +25,10 @@ export function TryIt({
       >
         {children}
       </div>
-      <p className={styles.caption}>{caption}</p>
+      <div className={styles.footer}>
+        <p className={styles.caption}>{caption}</p>
+        {control}
+      </div>
     </section>
   );
 }

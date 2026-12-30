@@ -1,0 +1,276 @@
+.field {
+  position: relative;
+  width: 100%;
+  max-width: 20rem;
+  color: var(--color-text);
+  font-family: var(--font-family);
+  font-size: var(--control-font-size);
+  line-height: 1.4;
+}
+
+.label {
+  display: block;
+  margin-bottom: 0.25rem;
+  font-weight: 600;
+}
+
+.help,
+.message {
+  margin: 0;
+  font-size: calc(var(--control-font-size) - 0.0625rem);
+}
+
+.help {
+  margin-bottom: 0.375rem;
+  color: var(--color-text-muted);
+}
+
+/* The input and its icon share one grid cell. */
+.control {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.input {
+  grid-area: 1 / 1;
+  width: 100%;
+  min-height: var(--control-height);
+  margin: 0;
+  padding: var(--control-padding-y) calc(var(--control-padding-x) + 1.5rem)
+    var(--control-padding-y) var(--control-padding-x);
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--radius);
+  background-color: var(--color-surface);
+  color: var(--color-text);
+  font: inherit;
+  /* A long value ends in an ellipsis until the field takes focus. */
+  text-overflow: ellipsis;
+  transition: border-color var(--motion-duration);
+}
+
+.input:hover:not(:disabled),
+.input[data-force-state="hover"] {
+  border-color: var(--color-border-hover);
+}
+
+.input[aria-invalid="true"] {
+  border-color: var(--color-danger);
+}
+
+/* Focus stays in the input while the list is open, so the ring does too. */
+.input:focus-visible,
+.input[data-force-state="focus-visible"],
+.input[data-force-state="open"] {
+  outline: 2px solid var(--color-focus-ring);
+  outline-offset: 2px;
+}
+
+.input:disabled {
+  border-color: var(--color-disabled-surface);
+  background-color: var(--color-disabled-surface);
+  color: var(--color-disabled-text);
+  cursor: not-allowed;
+  /* Safari dims disabled text further. */
+  -webkit-text-fill-color: currentColor;
+  opacity: 1;
+}
+
+.field svg {
+  flex: none;
+  width: 1rem;
+  height: 1.4em;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* Clicks pass through to the input, which opens the list. */
+.field .indicator {
+  grid-area: 1 / 1;
+  place-self: center end;
+  height: 1rem;
+  margin-right: var(--control-padding-x);
+  color: var(--color-text-muted);
+  pointer-events: none;
+  transition: transform var(--motion-duration);
+}
+
+.indicator[data-open]:not([data-loading]) {
+  transform: rotate(180deg);
+}
+
+.indicator[data-loading] {
+  animation: spin 800ms linear infinite;
+}
+
+.input:disabled + .indicator {
+  color: var(--color-disabled-text);
+}
+
+.popup {
+  --popup-radius: min(var(--radius), 1rem);
+
+  position: absolute;
+  z-index: 1;
+  top: 100%;
+  right: 0;
+  left: 0;
+  margin-top: 0.5rem;
+  overflow: hidden;
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--popup-radius);
+  background-color: var(--color-surface);
+  box-shadow: 0 0.5rem 1.5rem rgb(0 0 0 / 0.16);
+}
+
+/* In the state grid the list takes up space instead of covering the page. */
+.input[data-force-state="open"] ~ .popup {
+  position: static;
+  box-shadow: none;
+}
+
+/* The listbox itself scrolls. Some browsers make a plain scrolling wrapper a
+   tab stop, or leave it out of reach of the keyboard. */
+.popup ul {
+  max-height: 16rem;
+  margin: 0;
+  padding: 0.25rem;
+  overflow-y: auto;
+  scroll-padding-block: 0.25rem;
+  list-style: none;
+}
+
+.option,
+.popupText {
+  padding: var(--control-padding-y)
+    max(0.5rem, var(--control-padding-x) - 0.25rem);
+}
+
+.option {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  min-height: calc(var(--control-height) - 0.25rem);
+  border-radius: max(0px, var(--popup-radius) - 0.25rem);
+  cursor: pointer;
+}
+
+.option span {
+  min-width: 0;
+  overflow-wrap: break-word;
+}
+
+.option[aria-selected="true"] {
+  font-weight: 600;
+}
+
+/* A solid fill, because a faint tint is too close to the page to see. */
+.option[data-active],
+.input[data-force-state="open"] ~ .popup .option:nth-child(2) {
+  background-color: var(--color-accent);
+  color: var(--color-on-accent);
+  /* Shows up in high contrast mode, where fills are removed. */
+  outline: 2px solid transparent;
+  outline-offset: -2px;
+}
+
+.popupText {
+  margin: 0.25rem;
+  color: var(--color-text-muted);
+}
+
+.message {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 0.75rem;
+}
+
+.error {
+  display: flex;
+  gap: 0.375rem;
+  margin: 0;
+  color: var(--color-danger);
+}
+
+.error:not(:empty),
+.retry {
+  margin-top: 0.25rem;
+}
+
+.error span {
+  min-width: 0;
+  overflow-wrap: break-word;
+}
+
+.retry {
+  min-height: 1.75rem;
+  padding: 0;
+  border: 0;
+  border-radius: min(var(--radius), 0.25rem);
+  background: none;
+  color: var(--color-text);
+  font: inherit;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+.retry:hover {
+  text-decoration-thickness: 2px;
+}
+
+.retry:focus-visible {
+  outline: 2px solid var(--color-focus-ring);
+  outline-offset: 2px;
+}
+
+.announcement {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes pulse {
+  50% {
+    opacity: 0.4;
+  }
+}
+
+@media (pointer: coarse) {
+  .input,
+  .option,
+  .retry {
+    min-height: max(44px, var(--control-height));
+  }
+
+  .input {
+    /* Below 16px, iOS zooms the page when the field takes focus. */
+    font-size: max(1rem, var(--control-font-size));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .input,
+  .field .indicator {
+    transition-duration: 0ms;
+  }
+
+  .indicator[data-loading] {
+    animation: pulse 2s ease-in-out infinite;
+  }
+}

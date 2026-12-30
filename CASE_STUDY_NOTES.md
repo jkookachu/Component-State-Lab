@@ -23,7 +23,10 @@ Related, found by looking at screenshots while every test passed:
 
 - The contrast result and "Fix it" sat below the fold on first load. It now has a test.
 - Hover made light accents look faded, close to disabled. The contrast numbers were fine.
+- Choosing one theme left an empty column in the middle of the grid. The tests only checked that the other theme was hidden. It now has a test.
 - The roomy preset pushed one button to a second line, which broke the column alignment the ledger depends on. It now has a test.
+
+Related, caught by axe while every other test passed: the Combobox list scrolled inside a wrapper instead of being the scrolling element itself. axe warns that a wrapper like that can be out of reach of the keyboard in Safari.
 
 ## Tradeoffs explained differently to a designer and an engineer
 

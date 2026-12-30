@@ -1,6 +1,12 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test, type Page } from "@playwright/test";
 
+/** The page opens on Combobox. */
+async function openButton(page: Page) {
+  await page.goto("/");
+  await page.getByRole("radio", { name: "Button" }).check();
+}
+
 const hexField = (page: Page) =>
   page.getByRole("textbox", { name: "Hex value" });
 
@@ -79,7 +85,7 @@ const changes: Array<{
 
 for (const { token, reads, change, skipsDisabled } of changes) {
   test(`changing ${token} updates every specimen`, async ({ page }) => {
-    await page.goto("/");
+    await openButton(page);
     const before = await everySpecimen(page);
     expect(before).toHaveLength(42);
     await change(page);
@@ -114,7 +120,7 @@ test.describe("contrast badges agree with axe", () => {
   ]) {
     test(accent, async ({ page }) => {
       await page.emulateMedia({ reducedMotion: "reduce" });
-      await page.goto("/");
+      await openButton(page);
       await hexField(page).fill(accent);
 
       const cell = (element: Element) =>
@@ -165,14 +171,14 @@ test.describe("contrast badges agree with axe", () => {
 });
 
 test("disabled is marked exempt, never as a pass", async ({ page }) => {
-  await page.goto("/");
+  await openButton(page);
   const disabled = page.locator('[data-state="disabled"]');
   await expect(disabled.getByText("Exempt")).toHaveCount(2);
   await expect(disabled.getByText(/pass/i)).toHaveCount(0);
 });
 
 test("the lab keeps its own look whatever the tokens are", async ({ page }) => {
-  await page.goto("/");
+  await openButton(page);
   const panel = page.getByRole("complementary", { name: "Controls" });
   const look = () =>
     panel.evaluate((element) => {
@@ -187,7 +193,7 @@ test("the lab keeps its own look whatever the tokens are", async ({ page }) => {
 
 test("badges and failures do not move the grid", async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
-  await page.goto("/");
+  await openButton(page);
   const tops = () =>
     page
       .locator("[data-state]")
@@ -208,7 +214,7 @@ test.describe("theme view", () => {
     page,
   }) => {
     await page.setViewportSize({ width: 1440, height: 900 });
-    await page.goto("/");
+    await openButton(page);
     await expect(band(page, "light")).toBeVisible();
     await expect(band(page, "dark")).toBeVisible();
     await expect(page.getByRole("radio", { name: "Both" })).toBeChecked();
@@ -218,8 +224,36 @@ test.describe("theme view", () => {
     await expect(page.getByRole("radio", { name: "Light" })).toBeChecked();
   });
 
+  test("one theme alone fills the space next to the notes", async ({
+    page,
+  }) => {
+    for (const width of [1440, 1100, 700]) {
+      await page.setViewportSize({ width, height: 900 });
+      await page.goto("/");
+      const row = page.locator('[data-state="default"]');
+      for (const theme of ["light", "dark"]) {
+        await page
+          .getByRole("radio", { name: theme === "light" ? "Light" : "Dark" })
+          .check();
+        const gaps = await row.evaluate((element, name) => {
+          const box = element.getBoundingClientRect();
+          const text = element.children[0]!.getBoundingClientRect();
+          const surface = element
+            .querySelector(`[data-theme="${name}"]`)!
+            .getBoundingClientRect();
+          const beside = surface.top < text.bottom - 1;
+          return {
+            left: Math.round(surface.left - (beside ? text.right : box.left)),
+            right: Math.round(box.right - surface.right),
+          };
+        }, theme);
+        expect(gaps, `${theme} at ${width}px`).toEqual({ left: 0, right: 0 });
+      }
+    }
+  });
+
   test("dark alone also switches the live component", async ({ page }) => {
-    await page.goto("/");
+    await openButton(page);
     await page.getByRole("radio", { name: "Both" }).focus();
     await page.keyboard.press("ArrowLeft");
     await expect(page.getByRole("radio", { name: "Dark" })).toBeChecked();
@@ -235,7 +269,7 @@ test.describe("theme view", () => {
 test("the failing state itself has no axe violations in the lab", async ({
   page,
 }) => {
-  await page.goto("/");
+  await openButton(page);
   await hexField(page).fill("#ffd400");
   await page.getByText(/Show \d+ more/).click();
   const { violations } = await new AxeBuilder({ page })
@@ -267,7 +301,7 @@ test("the contrast result and Fix it are on screen before scrolling", async ({
 
 test("every preset keeps the three variants on one line", async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
-  await page.goto("/");
+  await openButton(page);
   for (const name of ["Studio", "Civic", "Soft", "Dense"]) {
     await page.getByRole("button", { name }).click();
     await page.evaluate(() => document.fonts.ready);
