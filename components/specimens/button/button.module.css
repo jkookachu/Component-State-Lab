@@ -11,7 +11,7 @@
   background-color: var(--button-fill);
   color: var(--button-label);
   font-family: var(--font-family);
-  font-size: 0.9375rem;
+  font-size: var(--control-font-size);
   font-weight: 600;
   line-height: 1.3;
   text-align: center;

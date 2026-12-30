@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { Button } from "@/components/specimens/button/button";
+import { useThemeView } from "./lab-provider";
 import styles from "./try-it.module.css";
 
 const SAVE_TIME_MS = 2000;
@@ -15,6 +16,7 @@ function savedMessage(action: Action, extraClicks: number) {
 }
 
 export function TryButton() {
+  const { view } = useThemeView();
   const [pending, setPending] = useState<Action | null>(null);
   const [message, setMessage] = useState("");
   const extraClicks = useRef(0);
@@ -42,7 +44,10 @@ export function TryButton() {
   return (
     <section aria-labelledby="try-heading">
       <h2 id="try-heading">Try it</h2>
-      <div className={styles.stage} data-theme="light">
+      <div
+        className={`${styles.stage} specimen-surface`}
+        data-theme={view === "dark" ? "dark" : "light"}
+      >
         <div
           className={styles.controls}
           // Button swallows clicks while loading, so count them on the way in.

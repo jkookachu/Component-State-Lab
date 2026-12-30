@@ -4,6 +4,10 @@
   --lab-text: #1c1d1b;
   --lab-text-muted: #5a5c57;
   --lab-line: #d3d5ce;
+  --lab-control: #767870;
+  --lab-field: #ffffff;
+  --lab-hover: #e3e4df;
+  --lab-problem: #b3261e;
   --lab-font: var(--font-hanken), system-ui, sans-serif;
   --lab-font-heading: var(--font-urbanist), system-ui, sans-serif;
 }
@@ -66,4 +70,11 @@ a:focus-visible,
 summary:focus-visible {
   outline: 2px solid var(--lab-text);
   outline-offset: 3px;
+}
+
+/* Anywhere specimens sit. The variables come from the visitor's tokens. */
+.specimen-surface {
+  background: var(--color-surface);
+  color: var(--color-text);
+  font-family: var(--font-family);
 }

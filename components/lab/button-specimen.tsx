@@ -1,4 +1,7 @@
-import { Button, type ButtonVariant } from "@/components/specimens/button/button";
+import {
+  Button,
+  type ButtonVariant,
+} from "@/components/specimens/button/button";
 import type { ButtonStateId } from "@/content/states";
 
 const labels: Record<ButtonVariant, { short: string; long: string }> = {

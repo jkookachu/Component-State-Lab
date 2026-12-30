@@ -8,9 +8,9 @@ const live = (page: Page, name: string) =>
     .getByRole("region", { name: "Try it" })
     .getByRole("button", { name, exact: true });
 
-const specimen = (page: Page, state: string, name: string) =>
+const specimen = (page: Page, state: string, name: string, theme = "light") =>
   page
-    .locator(`[data-state="${state}"] [data-theme="light"] button`)
+    .locator(`[data-state="${state}"] [data-theme="${theme}"] button`)
     .filter({ hasText: name });
 
 function look(button: Locator) {
@@ -38,20 +38,27 @@ test.beforeEach(async ({ page }) => {
 });
 
 test.describe("grid specimens match the live component", () => {
-  for (const name of variants) {
-    test(name, async ({ page }) => {
+  for (const [theme, name] of ["light", "dark"].flatMap((theme) =>
+    variants.map((name) => [theme, name] as const),
+  )) {
+    test(`${name}, ${theme}`, async ({ page }) => {
+      await page
+        .getByRole("radio", { name: theme === "light" ? "Light" : "Dark" })
+        .check();
       const button = live(page, name);
       const rest = await look(button);
-      expect(rest).toEqual(await look(specimen(page, "default", name)));
+      expect(rest).toEqual(await look(specimen(page, "default", name, theme)));
 
       await button.hover();
       const hover = await look(button);
-      expect(hover).toEqual(await look(specimen(page, "hover", name)));
+      expect(hover).toEqual(await look(specimen(page, "hover", name, theme)));
       expect(hover).not.toEqual(rest);
 
       await page.mouse.down();
       const pressed = await look(button);
-      expect(pressed).toEqual(await look(specimen(page, "pressed", name)));
+      expect(pressed).toEqual(
+        await look(specimen(page, "pressed", name, theme)),
+      );
       expect(pressed).not.toEqual(hover);
 
       // Let go away from the button, so it does not run its action.
@@ -60,7 +67,9 @@ test.describe("grid specimens match the live component", () => {
       await page.keyboard.press("Shift");
       await button.focus();
       const focus = await look(button);
-      expect(focus).toEqual(await look(specimen(page, "focus-visible", name)));
+      expect(focus).toEqual(
+        await look(specimen(page, "focus-visible", name, theme)),
+      );
       expect(focus).not.toEqual(rest);
     });
   }
@@ -102,17 +111,12 @@ test("long labels wrap and are not clipped", async ({ page }) => {
   }
 });
 
-test("only the live component and links take keyboard focus", async ({
-  page,
-}) => {
-  const stops: string[] = [];
-  for (let i = 0; i < 5; i += 1) {
-    await page.keyboard.press("Tab");
-    stops.push(
-      await page.evaluate(() => document.activeElement?.textContent ?? ""),
-    );
-  }
-  expect(stops).toEqual(["GitHub", ...variants, "States we left out"]);
+test("the keyboard skips the grid", async ({ page }) => {
+  await live(page, "Cancel").focus();
+  await page.keyboard.press("Tab");
+  await expect(page.getByRole("radio", { name: "Both" })).toBeFocused();
+  await page.keyboard.press("Tab");
+  await expect(page.getByText("States we left out")).toBeFocused();
 });
 
 test("nothing scrolls sideways at any width", async ({ page }) => {

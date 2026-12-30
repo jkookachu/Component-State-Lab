@@ -23,3 +23,16 @@ Choices the spec did not cover, or where two parts of it disagreed. Format: what
 - **The loading announcement sits next to the button, not inside it.** Alternative: a live region inside. Screen readers do not reliably announce live regions inside a button.
 - **The spinner pulses under reduced motion.** Alternative: stop it. A still spinner looks broken.
 - **The live demo counts ignored clicks.** Alternative: ignore them silently. The behavior is invisible unless something reports it.
+
+## Phase 2
+
+- **One generated stylesheet holds every token.** Alternative: a hand-written default file plus inline overrides. The same function makes the first paint, every live change, and later the Tokens tab, so they cannot disagree.
+- **Hover and pressed move away from the page: darker in light mode, lighter in dark.** Alternative: always toward more label contrast. That version turned light accents pale on hover. The direction flips only when there is no room or the label would drop below 4.5:1.
+- **The dark accent is 0.25 lighter in OKLCH, capped at 0.85.** Alternative: no cap. Without it, yellow turns white in dark mode.
+- **"Fix it" keeps the hue and moves lightness, in both directions, and takes the closest pass.** Alternative: search every color. A different hue would not feel like the visitor's color. In a sample of 2,520 accent and tone combinations it always found an answer.
+- **Ratios round down.** Alternative: normal rounding, which can show 4.49 as "4.5:1. It needs 4.5:1."
+- **Only failures and Exempt get a badge.** Alternative: a pass badge on every cell. The grid stays quiet, so a problem stands out.
+- **Badges use the lab's fixed colors and reserved space.** Alternative: specimen colors in the flow. A bad token cannot hide its own warning, and rows do not jump.
+- **The contrast result is pinned to the bottom of the panel.** Alternative: let it scroll with the controls. It is on screen at first load, before any scrolling.
+- **Reset returns to Studio.** Alternative: back to the last preset picked. One predictable starting point is easier to trust.
+- **"Try it" follows the theme choice, and stays light when both are shown.** Alternative: two live copies. One interactive component is clearer for keyboard users.

@@ -1,0 +1,25 @@
+/* Lab colors, not specimen colors, so a bad token cannot hide the warning. */
+.badge {
+  position: absolute;
+  top: 0;
+  right: 0;
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.125rem 0.5rem;
+  background: var(--lab-page);
+  color: var(--lab-text);
+  font-family: var(--lab-font);
+  font-size: 0.8125rem;
+  font-weight: 600;
+}
+
+.badge[data-problem] {
+  background: var(--lab-problem);
+  color: #ffffff;
+}
+
+.badge svg {
+  width: 0.875rem;
+  height: 0.875rem;
+}

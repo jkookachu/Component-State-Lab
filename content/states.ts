@@ -73,8 +73,7 @@ export const buttonStates: ComponentStates<ButtonStateId> = {
     },
     {
       id: "open",
-      reason:
-        "A button can open a menu, but the menu owns the open state.",
+      reason: "A button can open a menu, but the menu owns the open state.",
     },
     {
       id: "drag-over",

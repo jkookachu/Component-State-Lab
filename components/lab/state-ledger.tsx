@@ -1,8 +1,13 @@
 import type { ReactNode } from "react";
-import { stateNames, type ComponentStates, type StateId } from "@/content/states";
+import {
+  stateNames,
+  type ComponentStates,
+  type StateId,
+} from "@/content/states";
+import { themes } from "@/lib/tokens/tokens";
+import { ContrastBadge } from "./contrast-badge";
 import styles from "./state-ledger.module.css";
-
-const themes = ["light", "dark"] as const;
+import { ThemeViewControl, ThemeViewScope } from "./theme-view";
 
 type StateLedgerProps<Shown extends StateId> = {
   component: ComponentStates<Shown>;
@@ -15,30 +20,42 @@ export function StateLedger<Shown extends StateId>({
 }: StateLedgerProps<Shown>) {
   return (
     <section className={styles.section} aria-labelledby="states-heading">
-      <h2 id="states-heading">{component.name} states</h2>
-
-      <div className={styles.columns} aria-hidden="true">
-        <span>Light</span>
-        <span>Dark</span>
+      <div className={styles.head}>
+        <h2 id="states-heading">{component.name} states</h2>
+        <ThemeViewControl />
       </div>
 
-      <ul className={styles.ledger} role="list">
-        {component.shown.map(({ id, note }) => (
-          <li key={id} className={styles.row} data-state={id}>
-            <div className={styles.text}>
-              <h3>{stateNames[id]}</h3>
-              <p>{note}</p>
-            </div>
-            {themes.map((theme) => (
-              // Inert, so nobody has to tab through dozens of fake controls.
-              // The heading and note above carry the content.
-              <div key={theme} className={styles.band} data-theme={theme} inert>
-                <div className={styles.specimen}>{renderSpecimen(id)}</div>
+      <ThemeViewScope>
+        <div className={styles.columns} aria-hidden="true">
+          <span data-column="light">Light</span>
+          <span data-column="dark">Dark</span>
+        </div>
+
+        <ul className={styles.ledger} role="list">
+          {component.shown.map(({ id, note }) => (
+            <li key={id} className={styles.row} data-state={id}>
+              <div className={styles.text}>
+                <h3>{stateNames[id]}</h3>
+                <p>{note}</p>
               </div>
-            ))}
-          </li>
-        ))}
-      </ul>
+              {themes.map((theme) => (
+                <div
+                  key={theme}
+                  className={`${styles.band} specimen-surface`}
+                  data-theme={theme}
+                >
+                  {/* Inert, so nobody has to tab through dozens of fake
+                    controls. The heading and note carry the content. */}
+                  <div className={styles.specimen} inert>
+                    {renderSpecimen(id)}
+                  </div>
+                  <ContrastBadge theme={theme} state={id} />
+                </div>
+              ))}
+            </li>
+          ))}
+        </ul>
+      </ThemeViewScope>
 
       <details className={styles.leftOut}>
         <summary>States we left out</summary>
