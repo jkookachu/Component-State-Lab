@@ -1,7 +1,8 @@
 "use client";
 
 import type { ReactNode } from "react";
-import { useThemeView, type ThemeView } from "./lab-provider";
+import type { ThemeView } from "@/lib/url-state/url-state";
+import { useThemeView } from "./lab-provider";
 import { Segmented } from "./segmented";
 
 const options: ReadonlyArray<{ value: ThemeView; label: string }> = [

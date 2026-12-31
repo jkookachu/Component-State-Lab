@@ -52,10 +52,29 @@ function rule(selector: string, variables: Record<string, string>) {
   return `${selector} {\n${lines.join("\n")}\n}`;
 }
 
-/** Every token as CSS variables, scoped by data-theme. */
-export function tokensToCss(tokens: Tokens): string {
-  const shared = rule("[data-theme]", {
-    "--font-family": fonts[tokens.font].family,
+const copyNote = (font: string) => `/*
+ * Load ${font} yourself, or it falls back to the system font.
+ * Set data-theme="dark" on any element to make everything in it dark.
+ * Use var(--color-surface) as the background. Contrast was checked on it.
+ */`;
+
+/**
+ * Every token as CSS variables, scoped by data-theme.
+ *
+ * "page" is what this site runs on. "copy" is the same for someone else's
+ * project: it also works with no data-theme, and it names the font directly,
+ * because the font variables exist only here.
+ */
+export function tokensToCss(
+  tokens: Tokens,
+  target: "page" | "copy" = "page",
+): string {
+  const isCopy = target === "copy";
+  const font = fonts[tokens.font];
+  const shared = rule(isCopy ? ":root" : "[data-theme]", {
+    "--font-family": isCopy
+      ? `"${font.name}", system-ui, sans-serif`
+      : font.family,
     "--radius": `${tokens.radius}px`,
     "--border-width": `${tokens.borderWidth}px`,
     ...densityVariables[tokens.density],
@@ -64,7 +83,9 @@ export function tokensToCss(tokens: Tokens): string {
 
   const perTheme = themes.map((theme) => {
     const colors = deriveColors(tokens.accent, tokens.neutral, theme);
-    return rule(`[data-theme="${theme}"]`, {
+    const selector = `[data-theme="${theme}"]`;
+    const isDefault = isCopy && theme === "light";
+    return rule(isDefault ? `:root,\n${selector}` : selector, {
       "color-scheme": theme,
       ...Object.fromEntries(
         Object.entries(colors).map(([name, value]) => [
@@ -75,5 +96,6 @@ export function tokensToCss(tokens: Tokens): string {
     });
   });
 
-  return [shared, ...perTheme].join("\n\n");
+  const rules = [shared, ...perTheme].join("\n\n");
+  return isCopy ? `${copyNote(font.name)}\n\n${rules}\n` : rules;
 }

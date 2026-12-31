@@ -7,6 +7,7 @@ import {
   Urbanist,
 } from "next/font/google";
 import type { ReactNode } from "react";
+import { restoreScript } from "@/lib/url-state/restore-script";
 import "./globals.css";
 
 const urbanist = Urbanist({
@@ -47,7 +48,11 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html lang="en" className={fontVariables}>
+    // The script below may add an attribute before React starts.
+    <html lang="en" className={fontVariables} suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: restoreScript }} />
+      </head>
       <body>{children}</body>
     </html>
   );

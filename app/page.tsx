@@ -1,5 +1,6 @@
 import { ButtonSpecimen } from "@/components/lab/button-specimen";
 import { ComboboxSpecimen } from "@/components/lab/combobox-specimen";
+import { CodePanel } from "@/components/lab/code-panel";
 import {
   ComponentPicker,
   ComponentView,
@@ -15,6 +16,7 @@ import { TryCombobox } from "@/components/lab/try-combobox";
 import { TryFileUpload } from "@/components/lab/try-file-upload";
 import { TryTextField } from "@/components/lab/try-text-field";
 import { componentStates } from "@/content/states";
+import { readSources } from "@/lib/code/read-sources";
 import styles from "./page.module.css";
 
 const REPO_URL = "https://github.com/jkookachu/Component-State-Lab";
@@ -37,7 +39,7 @@ export default function Page() {
             <ContrastSummary />
           </div>
         </aside>
-        <main>
+        <main className={styles.view}>
           <ComponentView
             views={{
               button: (
@@ -84,6 +86,7 @@ export default function Page() {
               ),
             }}
           />
+          <CodePanel sources={readSources()} />
         </main>
       </div>
     </LabProvider>

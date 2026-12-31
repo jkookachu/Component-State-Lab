@@ -78,3 +78,16 @@ summary:focus-visible {
   color: var(--color-text);
   font-family: var(--font-family);
 }
+
+/* While a shared link is being restored. Shows the page after three seconds
+   even if the scripts never load. */
+[data-restoring] body {
+  visibility: hidden;
+  animation: reveal 0s 3s forwards;
+}
+
+@keyframes reveal {
+  to {
+    visibility: visible;
+  }
+}

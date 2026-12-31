@@ -61,7 +61,10 @@ async function dragEvent(
 
 test.beforeEach(async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
-  await page.goto("/");
+  // Playwright starts to catch file pickers a moment after the first listener
+  // is added. Adding it with the key press misses some, even on a plain input.
+  page.on("filechooser", () => {});
+  await page.goto("/", { waitUntil: "networkidle" });
   await page.getByRole("radio", { name: "File Upload" }).check();
 });
 
@@ -138,7 +141,10 @@ test("works from the keyboard from start to finish", async ({ page }) => {
 
 test("dropping a file uploads it, and sends nothing", async ({ page }) => {
   const requests: string[] = [];
-  page.on("request", (request) => requests.push(request.url()));
+  page.on("request", (request) => {
+    // The browser asks for the tab icon whenever it likes.
+    if (!request.url().includes("/icon.svg")) requests.push(request.url());
+  });
   await dragEvent(page, "drop");
   await expect(tryIt(page).getByRole("progressbar")).toBeVisible();
   await expect(tryIt(page).getByText("Receipt uploaded.")).toBeVisible();

@@ -74,3 +74,18 @@ Choices the spec did not cover, or where two parts of it disagreed. Format: what
 - **File sizes round up.** Alternative: normal rounding, which can say a file is 5 MB and over the 5 MB limit.
 - **File type is checked by the end of the name.** Alternative: read the file's contents. That is a server's job, and this demo says it never uses the file.
 - **A drop is refused while a file is attached or the field is off.** Alternative: ignore it. The browser would then open the file and leave the page.
+
+## Phase 4, code and sharing
+
+- **The code shown is the real file, read when the site is built.** Alternative: a second copy written for display. A copy would slowly drift from the component on screen.
+- **Selectors that exist only for the grid are removed from the copied CSS.** Alternative: leave them in. Nobody needs `data-force-state` in their own project.
+- **Copied tokens also work with no `data-theme`, and name the font.** Alternative: copy exactly what this page uses. The page's font variables do not exist in another project, so the font would silently be wrong.
+- **Specimens set their own `box-sizing`.** Alternative: rely on a page reset. Without one, a copied field would be wider than its container.
+- **No syntax colors.** Alternative: a highlighting library. That is a new dependency and more to download, for code that people mostly copy.
+- **The code panel sits below the grid.** Alternative: above it. The states are the point of the page, and the code is what you take home.
+- **The "Press Ctrl+C or Cmd+C" hint stays. "Copied" goes away after four seconds.** Alternative: hide both. The hint asks for something, so it should not disappear first.
+- **Links hold only what differs from the defaults.** Alternative: always store everything. Links stay short, but a link will follow along if a default ever changes.
+- **Other parameters in the address stay.** Alternative: rewrite the whole query string. Campaign tags on a portfolio link should survive.
+- **A shared link hides the page until its view is ready.** Alternative: show the defaults first, then switch. That would flash the wrong component and colors. If scripts never load, the page appears after three seconds.
+- **A shared link does not store the code tab, typed text, or scroll position.** Alternative: store them too. The spec asks for the component and tokens, and we agreed to add the theme.
+- **The copied code is tested in a separate React project.** Alternative: trust that it works. The test copies through the real buttons, runs a strict type check, builds, and compares ten states in both themes with the originals.
