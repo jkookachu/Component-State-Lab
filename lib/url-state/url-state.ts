@@ -1,4 +1,10 @@
-import { componentIds, type ComponentId } from "@/content/states";
+import {
+  componentIds,
+  componentStates,
+  stateNames,
+  type ComponentId,
+  type StateId,
+} from "@/content/states";
 import { parseHex } from "@/lib/tokens/color";
 import {
   defaultTokens,
@@ -20,12 +26,15 @@ export type LabState = {
   tokens: Tokens;
   /** What the visitor picked, or null while the screen size decides. */
   view: ThemeView | null;
+  /** The state the stage holds still, or null for the live component. */
+  held: StateId | null;
 };
 
 export const defaultLabState: LabState = {
   component: "combobox",
   tokens: defaultTokens,
   view: null,
+  held: null,
 };
 
 const oneOf =
@@ -55,6 +64,7 @@ const readers = {
   font: oneOf(fontIds),
   motion: numberIn(ranges.motion),
   theme: oneOf(themeViews),
+  state: oneOf(Object.keys(stateNames) as StateId[]),
 };
 
 type ParamName = keyof typeof readers;
@@ -66,8 +76,14 @@ export function parseLabState(search: string): LabState {
   const read = <Name extends ParamName>(name: Name) =>
     readers[name](params.get(name) ?? "") as ReturnType<(typeof readers)[Name]>;
 
+  const component = read("component") ?? defaultLabState.component;
+  const held = read("state");
+  const shown: readonly { id: StateId }[] = componentStates[component].shown;
+
   return {
-    component: read("component") ?? defaultLabState.component,
+    component,
+    // A real state, but maybe not one of this component.
+    held: shown.some(({ id }) => id === held) ? held : null,
     tokens: {
       accent: read("accent") ?? defaultTokens.accent,
       neutral: read("neutral") ?? defaultTokens.neutral,
@@ -81,7 +97,7 @@ export function parseLabState(search: string): LabState {
   };
 }
 
-function toParams({ component, tokens, view }: LabState) {
+function toParams({ component, tokens, view, held }: LabState) {
   return {
     component,
     // Without the #, which would turn into %23.
@@ -93,6 +109,7 @@ function toParams({ component, tokens, view }: LabState) {
     font: tokens.font,
     motion: String(tokens.motion),
     theme: view ?? "",
+    state: held ?? "",
   } satisfies Record<ParamName, string>;
 }
 

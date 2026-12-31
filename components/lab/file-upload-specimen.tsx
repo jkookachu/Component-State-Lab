@@ -61,7 +61,10 @@ const forcedStates = new Set<FileUploadStateId>([
 
 export function FileUploadSpecimen({ state }: { state: FileUploadStateId }) {
   return (
-    <div className={styles.stack}>
+    <div
+      className={styles.stack}
+      data-several={specimens[state].length > 1 || undefined}
+    >
       {specimens[state].map((props, index) => (
         <FileUpload
           key={index}

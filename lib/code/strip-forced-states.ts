@@ -17,7 +17,7 @@ function splitSelectors(text: string): string[] {
 }
 
 /**
- * Removes the selectors that only the state grid needs. A rule with no other
+ * Removes the selectors that only the held states need. A rule with no other
  * selector goes away, together with the comment above it.
  */
 export function stripForcedStates(css: string): string {

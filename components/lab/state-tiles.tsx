@@ -1,43 +1,37 @@
 import type { ReactNode } from "react";
 import {
+  componentStates,
   stateNames,
-  type ComponentStates,
+  type ComponentId,
   type StateId,
 } from "@/content/states";
 import { themes } from "@/lib/tokens/tokens";
 import { ContrastBadge } from "./contrast-badge";
-import styles from "./state-ledger.module.css";
+import styles from "./state-tiles.module.css";
 import { ThemeViewControl, ThemeViewScope } from "./theme-view";
+import { Tile } from "./tile";
 
-type StateLedgerProps<Shown extends StateId> = {
-  component: ComponentStates<Shown>;
-  renderSpecimen: (state: Shown) => ReactNode;
+type StateTilesProps = {
+  component: ComponentId;
+  specimens: Partial<Record<StateId, ReactNode>>;
 };
 
-export function StateLedger<Shown extends StateId>({
-  component,
-  renderSpecimen,
-}: StateLedgerProps<Shown>) {
+/** Every state at a glance. Choosing one holds it on the stage. */
+export function StateTiles({ component, specimens }: StateTilesProps) {
+  const { name, shown, leftOut } = componentStates[component];
+  const states: readonly { id: StateId; name?: string }[] = shown;
   return (
     <section className={styles.section} aria-labelledby="states-heading">
       <div className={styles.head}>
-        <h2 id="states-heading">{component.name} states</h2>
+        <h2 id="states-heading">{name} states</h2>
+        <p>Choose one to hold it on the stage.</p>
         <ThemeViewControl />
       </div>
 
       <ThemeViewScope>
-        <div className={styles.columns} aria-hidden="true">
-          <span data-column="light">Light</span>
-          <span data-column="dark">Dark</span>
-        </div>
-
-        <ul className={styles.ledger} role="list">
-          {component.shown.map(({ id, note, name }) => (
-            <li key={id} className={styles.row} data-state={id}>
-              <div className={styles.text}>
-                <h3>{name ?? stateNames[id]}</h3>
-                <p>{note}</p>
-              </div>
+        <ul className={styles.tiles} role="list">
+          {states.map(({ id, name: ownName }) => (
+            <Tile key={id} state={id} name={ownName ?? stateNames[id]}>
               {themes.map((theme) => (
                 <div
                   key={theme}
@@ -45,14 +39,14 @@ export function StateLedger<Shown extends StateId>({
                   data-theme={theme}
                 >
                   {/* Inert, so nobody has to tab through dozens of fake
-                    controls. The heading and note carry the content. */}
+                      controls. The button on the tile is the real one. */}
                   <div className={styles.specimen} inert>
-                    {renderSpecimen(id)}
+                    {specimens[id]}
                   </div>
                   <ContrastBadge theme={theme} state={id} />
                 </div>
               ))}
-            </li>
+            </Tile>
           ))}
         </ul>
       </ThemeViewScope>
@@ -60,7 +54,7 @@ export function StateLedger<Shown extends StateId>({
       <details className={styles.leftOut}>
         <summary>States we left out</summary>
         <dl>
-          {component.leftOut.map(({ id, reason }) => (
+          {leftOut.map(({ id, reason }) => (
             <div key={id}>
               <dt>{stateNames[id]}</dt>
               <dd>{reason}</dd>

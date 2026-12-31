@@ -1,0 +1,169 @@
+.section {
+  container-type: inline-size;
+}
+
+.head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem 1rem;
+  margin-bottom: 1rem;
+}
+
+.head h2 {
+  margin: 0;
+}
+
+.head p {
+  flex: 1 1 14rem;
+  color: var(--lab-text-muted);
+}
+
+/* Stacks for every component, so the control stays in one place. */
+@container (max-width: 35.99rem) {
+  .head p {
+    flex-basis: 100%;
+  }
+}
+
+.tiles {
+  /* Keeps lists and hit areas under the stage as they scroll behind it. */
+  isolation: isolate;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(17rem, 100%), 1fr));
+  gap: 1.5rem 1rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tile {
+  position: relative;
+  display: grid;
+  grid-template-rows: auto;
+  grid-auto-rows: 1fr;
+  min-width: 0;
+}
+
+.tile h3 {
+  margin: 0;
+  font-family: inherit;
+  font-size: 0.9375rem;
+}
+
+.tile h3 button {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  min-height: 2.25rem;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-weight: 600;
+  text-align: start;
+  cursor: pointer;
+}
+
+.tile h3 button::after {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  content: "";
+}
+
+.tile h3 button:focus-visible {
+  outline: none;
+}
+
+@media (pointer: coarse) {
+  .tile h3 button {
+    min-height: 2.75rem;
+  }
+}
+
+@media (hover: hover) {
+  .tile:hover {
+    outline: 1px solid var(--lab-control);
+    outline-offset: 5px;
+  }
+}
+
+.tile[data-current] {
+  outline: 2px solid var(--lab-text);
+  outline-offset: 4px;
+}
+
+.tile:has(h3 button:focus-visible) {
+  outline: 3px solid var(--lab-text);
+  outline-offset: 4px;
+}
+
+/* The top padding leaves room for a badge, so it never moves the specimen. */
+.band {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  padding: 1.75rem 1rem 1.25rem;
+}
+
+.specimen {
+  display: flex;
+  zoom: 0.75;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.625rem;
+  width: 100%;
+  min-width: 0;
+}
+
+.leftOut {
+  margin-top: 2rem;
+}
+
+.leftOut summary {
+  width: fit-content;
+  padding: 0.5rem 0;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.leftOut dl {
+  margin: 0.5rem 0 0;
+}
+
+.leftOut dl > div {
+  display: grid;
+  gap: 0 1.5rem;
+  padding: 0.5rem 0;
+}
+
+.leftOut dt {
+  font-weight: 600;
+}
+
+.leftOut dd {
+  max-width: 60ch;
+  margin: 0;
+  color: var(--lab-text-muted);
+}
+
+@container (min-width: 36rem) {
+  .leftOut dl > div {
+    grid-template-columns: 13rem minmax(0, 1fr);
+  }
+}
+
+/* One theme at a time. */
+[data-view="light"] .band[data-theme="dark"],
+[data-view="dark"] .band[data-theme="light"] {
+  display: none;
+}
+
+@media (max-width: 63.99rem) {
+  [data-view="auto"] .band[data-theme="dark"] {
+    display: none;
+  }
+}

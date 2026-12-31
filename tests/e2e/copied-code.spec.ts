@@ -4,6 +4,7 @@ import { tmpdir } from "node:os";
 import path from "node:path";
 import { promisify } from "node:util";
 import { expect, test, type Locator, type Page } from "@playwright/test";
+import { showTilesAtFullSize } from "./full-size";
 // Already here as part of Vitest.
 import { build, preview, type PreviewServer } from "vite";
 
@@ -209,6 +210,7 @@ test("copied code builds and looks the same in a new React project", async ({
           `${baseURL}/?component=${component}&accent=a33a5e&radius=13&border=2&theme=both`,
         );
         await page.addStyleTag(sameFont);
+        await showTilesAtFullSize(page);
         for (const theme of ["light", "dark"]) {
           const original = page
             .locator(`[data-state="${state}"] [data-theme="${theme}"]`)

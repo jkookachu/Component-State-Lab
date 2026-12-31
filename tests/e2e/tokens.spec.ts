@@ -12,7 +12,7 @@ const hexField = (page: Page) =>
 
 /** What every grid button looks like, in page order. */
 const everySpecimen = (page: Page) =>
-  page.locator("[data-state] button").evaluateAll((buttons) =>
+  page.locator("[data-state] [inert] button").evaluateAll((buttons) =>
     buttons.map((button) => {
       const style = getComputedStyle(button);
       return {
@@ -94,7 +94,7 @@ for (const { token, reads, change, skipsDisabled } of changes) {
     const after = await everySpecimen(page);
 
     const states = await page
-      .locator("[data-state] button")
+      .locator("[data-state] [inert] button")
       .evaluateAll((buttons) =>
         buttons.map((button) =>
           button.closest("[data-state]")?.getAttribute("data-state"),

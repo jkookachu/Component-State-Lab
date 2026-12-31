@@ -1,7 +1,26 @@
-.stage {
+.surface {
   display: flex;
+  grid-area: surface;
+  align-items: center;
   justify-content: center;
-  padding: 2.5rem 1rem;
+  min-width: 0;
+  /* The bottom keeps clear of the lab's own controls. */
+  padding: 1.5rem 1rem 4rem;
+}
+
+.caption {
+  grid-area: caption;
+  min-height: 1.5rem;
+  padding-bottom: 0.75rem;
+  color: var(--lab-text-muted);
+}
+
+.control {
+  grid-area: surface;
+  align-self: end;
+  justify-self: end;
+  padding: 0.5rem;
+  background: var(--lab-page);
 }
 
 .controls {
@@ -12,37 +31,19 @@
   gap: 0.75rem;
 }
 
-.footer {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.5rem 1.5rem;
-  margin-top: 0.75rem;
-}
-
-.caption {
-  min-height: 1.5rem;
-  color: var(--lab-text-muted);
-}
-
-/* Tall enough for a one-line message, so the page holds still. */
 .field {
   width: 100%;
   max-width: 20rem;
-  min-height: 8.5rem;
+  /* Room for a one-line message, so the field holds still when it appears. */
+  min-height: 7.5rem;
 }
 
 .tall {
-  min-height: 12rem;
+  min-height: 10rem;
 }
 
 @media (pointer: coarse) {
   .field {
-    min-height: 10rem;
-  }
-
-  .tall {
-    min-height: 13rem;
+    min-height: 8.5rem;
   }
 }

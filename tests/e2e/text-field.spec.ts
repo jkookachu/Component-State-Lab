@@ -1,5 +1,6 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test, type Locator, type Page } from "@playwright/test";
+import { showTilesAtFullSize } from "./full-size";
 
 const live = (page: Page) =>
   page.getByRole("region", { name: "Try it" }).getByRole("textbox");
@@ -28,6 +29,7 @@ test.beforeEach(async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto("/");
   await page.getByRole("radio", { name: "Text Field" }).check();
+  await showTilesAtFullSize(page);
 });
 
 for (const theme of ["light", "dark"] as const) {

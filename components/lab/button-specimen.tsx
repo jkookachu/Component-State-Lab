@@ -3,6 +3,7 @@ import {
   type ButtonVariant,
 } from "@/components/specimens/button/button";
 import type { ButtonStateId } from "@/content/states";
+import styles from "./button-specimen.module.css";
 
 const labels: Record<ButtonVariant, { short: string; long: string }> = {
   primary: {
@@ -16,11 +17,17 @@ const labels: Record<ButtonVariant, { short: string; long: string }> = {
   quiet: { short: "Cancel", long: "Cancel and go back to projects" },
 };
 
-const variants: ButtonVariant[] = ["primary", "secondary", "quiet"];
+const allVariants: ButtonVariant[] = ["primary", "secondary", "quiet"];
 const forced = new Set<ButtonStateId>(["hover", "focus-visible", "pressed"]);
 
-export function ButtonSpecimen({ state }: { state: ButtonStateId }) {
-  return variants.map((variant) => (
+export function ButtonSpecimen({
+  state,
+  variants = allVariants,
+}: {
+  state: ButtonStateId;
+  variants?: ButtonVariant[];
+}) {
+  const buttons = variants.map((variant) => (
     <Button
       key={variant}
       variant={variant}
@@ -31,4 +38,10 @@ export function ButtonSpecimen({ state }: { state: ButtonStateId }) {
       {labels[variant][state === "long-content" ? "long" : "short"]}
     </Button>
   ));
+  // Too narrow for one line, or there would be nothing to see.
+  return state === "long-content" ? (
+    <div className={styles.narrow}>{buttons}</div>
+  ) : (
+    buttons
+  );
 }

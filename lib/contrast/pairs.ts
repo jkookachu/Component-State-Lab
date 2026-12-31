@@ -15,7 +15,7 @@ export type ContrastPair<State extends StateId = StateId> = {
   foreground: ColorName;
   background: ColorName;
   minimum: number;
-  /** The grid rows this pair appears in. */
+  /** The states this pair appears in. */
   states: readonly State[];
 };
 

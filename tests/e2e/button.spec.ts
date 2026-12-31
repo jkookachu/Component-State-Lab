@@ -1,5 +1,7 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test, type Locator, type Page } from "@playwright/test";
+import { componentStates } from "@/content/states";
+import { showTilesAtFullSize } from "./full-size";
 
 const variants = ["Save changes", "Save draft", "Cancel"] as const;
 
@@ -36,6 +38,7 @@ test.beforeEach(async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto("/");
   await page.getByRole("radio", { name: "Button" }).check();
+  await showTilesAtFullSize(page);
 });
 
 test.describe("grid specimens match the live component", () => {
@@ -100,7 +103,9 @@ test("loading keeps the width and shows no hover", async ({ page }) => {
 test("long labels wrap and are not clipped", async ({ page }) => {
   for (const width of [1440, 320]) {
     await page.setViewportSize({ width, height: 900 });
-    const long = page.locator('[data-state="long-content"] button').first();
+    const long = page
+      .locator('[data-state="long-content"] [inert] button')
+      .first();
     const box = await long.evaluate((element) => ({
       lines:
         (element.querySelector("span")?.getBoundingClientRect().height ?? 0) /
@@ -112,10 +117,20 @@ test("long labels wrap and are not clipped", async ({ page }) => {
   }
 });
 
-test("the keyboard skips the grid", async ({ page }) => {
+test("the keyboard reaches each tile, but none of the specimens", async ({
+  page,
+}) => {
   await live(page, "Cancel").focus();
   await page.keyboard.press("Tab");
+  await expect(page.getByRole("button", { name: "Edit" })).toBeFocused();
+  await page.keyboard.press("Tab");
+  await expect(page.getByRole("radio", { name: "Live" })).toBeFocused();
+  await page.keyboard.press("Tab");
   await expect(page.getByRole("radio", { name: "Both" })).toBeFocused();
+  for (const { id } of componentStates.button.shown) {
+    await page.keyboard.press("Tab");
+    await expect(page.locator(`[data-state="${id}"] h3 button`)).toBeFocused();
+  }
   await page.keyboard.press("Tab");
   await expect(page.getByText("States we left out")).toBeFocused();
 });

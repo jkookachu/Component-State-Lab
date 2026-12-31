@@ -10,7 +10,6 @@ import {
 } from "react";
 import { useTokens } from "./lab-provider";
 import styles from "./token-sheet.module.css";
-import { LIVE_COMPONENT_ID } from "./try-it";
 import { useMediaQuery } from "./use-media-query";
 
 /**
@@ -33,7 +32,10 @@ export function TokenSheet({ children }: { children: ReactNode }) {
     const justOpened = open && !wasOpen.current;
     wasOpen.current = open;
     if (!justOpened) return;
-    const live = document.getElementById(LIVE_COMPONENT_ID);
+    // The live one, or whatever the stage holds in its place.
+    const live = [...document.querySelectorAll("[data-stage-surface]")].find(
+      (surface) => surface.checkVisibility(),
+    );
     const top = live?.getBoundingClientRect().top ?? -1;
     if (top < 0 || top > window.innerHeight) return;
     // The scroll padding in the CSS keeps it clear of the sheet.

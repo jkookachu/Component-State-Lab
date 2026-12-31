@@ -1,5 +1,6 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test, type Locator, type Page } from "@playwright/test";
+import { showTilesAtFullSize } from "./full-size";
 
 const tryIt = (page: Page) => page.getByRole("region", { name: "Try it" });
 const live = (page: Page) => tryIt(page).getByRole("combobox");
@@ -44,6 +45,7 @@ const look = (field: Locator) =>
 test.beforeEach(async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto("/");
+  await showTilesAtFullSize(page);
 });
 
 test("the page opens on Combobox", async ({ page }) => {

@@ -79,7 +79,16 @@ summary:focus-visible {
   font-family: var(--font-family);
 }
 
-/* Where the layout already says it. Still there for screen readers. */
+/* Only for screen readers. The second one is for headings that the layout
+   already stands in for on small screens. */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
 @media (max-width: 63.99rem) {
   .hidden-when-narrow {
     position: absolute;

@@ -211,8 +211,8 @@ test("everything fits at 320px, whatever the tokens are", async ({ page }) => {
             const { left, right } = element.getBoundingClientRect();
             return (
               (right > innerWidth + 0.5 || left < -0.5) &&
-              // These two scroll sideways on purpose.
-              !element.closest("fieldset, pre")
+              // These scroll sideways on purpose.
+              !element.closest("fieldset, pre, [role=radiogroup]")
             );
           })
           .map((element) => `${element.tagName} ${element.className}`),

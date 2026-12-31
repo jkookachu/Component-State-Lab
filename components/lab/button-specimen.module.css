@@ -1,0 +1,7 @@
+.narrow {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.625rem;
+  max-width: 14rem;
+}

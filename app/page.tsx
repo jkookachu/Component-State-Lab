@@ -8,7 +8,7 @@ import {
 import { ContrastSummary } from "@/components/lab/contrast-summary";
 import { FileUploadSpecimen } from "@/components/lab/file-upload-specimen";
 import { LabProvider } from "@/components/lab/lab-provider";
-import { StateLedger } from "@/components/lab/state-ledger";
+import { Showcase, specimensFor } from "@/components/lab/showcase";
 import { TextFieldSpecimen } from "@/components/lab/text-field-specimen";
 import { TokenPanel } from "@/components/lab/token-panel";
 import { TokenSheet } from "@/components/lab/token-sheet";
@@ -16,7 +16,6 @@ import { TryButton } from "@/components/lab/try-button";
 import { TryCombobox } from "@/components/lab/try-combobox";
 import { TryFileUpload } from "@/components/lab/try-file-upload";
 import { TryTextField } from "@/components/lab/try-text-field";
-import { componentStates } from "@/content/states";
 import { readSources } from "@/lib/code/read-sources";
 import styles from "./page.module.css";
 
@@ -46,46 +45,47 @@ export default function Page() {
           <ComponentView
             views={{
               button: (
-                <div className={styles.view}>
-                  <TryButton />
-                  <StateLedger
-                    component={componentStates.button}
-                    renderSpecimen={(state) => <ButtonSpecimen state={state} />}
-                  />
-                </div>
+                <Showcase
+                  component="button"
+                  demo={<TryButton />}
+                  editable={
+                    <ButtonSpecimen state="default" variants={["primary"]} />
+                  }
+                  specimens={specimensFor("button", (state) => (
+                    <ButtonSpecimen state={state} />
+                  ))}
+                />
               ),
               "text-field": (
-                <div className={styles.view}>
-                  <TryTextField />
-                  <StateLedger
-                    component={componentStates["text-field"]}
-                    renderSpecimen={(state) => (
-                      <TextFieldSpecimen state={state} />
-                    )}
-                  />
-                </div>
+                <Showcase
+                  component="text-field"
+                  demo={<TryTextField />}
+                  // Focus is where a field shows its accent.
+                  editable={<TextFieldSpecimen state="focus-visible" />}
+                  specimens={specimensFor("text-field", (state) => (
+                    <TextFieldSpecimen state={state} />
+                  ))}
+                />
               ),
               combobox: (
-                <div className={styles.view}>
-                  <TryCombobox />
-                  <StateLedger
-                    component={componentStates.combobox}
-                    renderSpecimen={(state) => (
-                      <ComboboxSpecimen state={state} />
-                    )}
-                  />
-                </div>
+                <Showcase
+                  component="combobox"
+                  demo={<TryCombobox />}
+                  editable={<ComboboxSpecimen state="focus-visible" />}
+                  specimens={specimensFor("combobox", (state) => (
+                    <ComboboxSpecimen state={state} />
+                  ))}
+                />
               ),
               "file-upload": (
-                <div className={styles.view}>
-                  <TryFileUpload />
-                  <StateLedger
-                    component={componentStates["file-upload"]}
-                    renderSpecimen={(state) => (
-                      <FileUploadSpecimen state={state} />
-                    )}
-                  />
-                </div>
+                <Showcase
+                  component="file-upload"
+                  demo={<TryFileUpload />}
+                  editable={<FileUploadSpecimen state="default" />}
+                  specimens={specimensFor("file-upload", (state) => (
+                    <FileUploadSpecimen state={state} />
+                  ))}
+                />
               ),
             }}
           />

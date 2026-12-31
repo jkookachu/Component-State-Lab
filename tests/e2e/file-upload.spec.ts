@@ -1,5 +1,6 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test, type Locator, type Page } from "@playwright/test";
+import { showTilesAtFullSize } from "./full-size";
 
 const tryIt = (page: Page) => page.getByRole("region", { name: "Try it" });
 const input = (page: Page) => tryIt(page).locator('input[type="file"]');
@@ -66,6 +67,7 @@ test.beforeEach(async ({ page }) => {
   page.on("filechooser", () => {});
   await page.goto("/", { waitUntil: "networkidle" });
   await page.getByRole("radio", { name: "File Upload" }).check();
+  await showTilesAtFullSize(page);
 });
 
 for (const theme of ["light", "dark"] as const) {

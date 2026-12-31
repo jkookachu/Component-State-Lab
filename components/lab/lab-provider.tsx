@@ -9,7 +9,7 @@ import {
   useSyncExternalStore,
   type ReactNode,
 } from "react";
-import type { ComponentId } from "@/content/states";
+import type { ComponentId, StateId } from "@/content/states";
 import { findFailures, type ContrastFailure } from "@/lib/contrast/check";
 import { pairsByComponent } from "@/lib/contrast/pairs";
 import { tokensToCss } from "@/lib/tokens/css";
@@ -44,6 +44,13 @@ type ComponentState = {
   setComponent: (component: ComponentId) => void;
 };
 
+type HeldState = {
+  /** The state the stage holds still, or null while the component is live. */
+  held: StateId | null;
+  setHeld: (state: StateId | null) => void;
+};
+
+const HeldContext = createContext<HeldState | null>(null);
 const ComponentContext = createContext<ComponentState | null>(null);
 const TokenContext = createContext<TokenState | null>(null);
 const ViewContext = createContext<ViewState | null>(null);
@@ -103,7 +110,7 @@ function useLabState() {
  * the style element. Specimens react through CSS variables alone.
  */
 export function LabProvider({ children }: { children: ReactNode }) {
-  const [{ component, tokens, view: chosen }, change] = useLabState();
+  const [{ component, tokens, view: chosen, held }, change] = useLabState();
   const isNarrow = useMediaQuery("(max-width: 63.99rem)");
 
   const { accent, neutral } = tokens;
@@ -112,8 +119,16 @@ export function LabProvider({ children }: { children: ReactNode }) {
     [component, accent, neutral],
   );
   const componentState = useMemo<ComponentState>(
-    () => ({ component, setComponent: (next) => change({ component: next }) }),
+    () => ({
+      component,
+      // The next component may not have the state that is held.
+      setComponent: (next) => change({ component: next, held: null }),
+    }),
     [component, change],
+  );
+  const heldState = useMemo<HeldState>(
+    () => ({ held, setHeld: (next) => change({ held: next }) }),
+    [held, change],
   );
   const tokenState = useMemo<TokenState>(
     () => ({ tokens, setTokens: (next) => change({ tokens: next }), failures }),
@@ -132,8 +147,10 @@ export function LabProvider({ children }: { children: ReactNode }) {
     <ComponentContext value={componentState}>
       <TokenContext value={tokenState}>
         <ViewContext value={viewState}>
-          <style dangerouslySetInnerHTML={{ __html: tokensToCss(tokens) }} />
-          {children}
+          <HeldContext value={heldState}>
+            <style dangerouslySetInnerHTML={{ __html: tokensToCss(tokens) }} />
+            {children}
+          </HeldContext>
         </ViewContext>
       </TokenContext>
     </ComponentContext>
@@ -143,6 +160,12 @@ export function LabProvider({ children }: { children: ReactNode }) {
 export function useComponent(): ComponentState {
   const state = useContext(ComponentContext);
   if (!state) throw new Error("useComponent needs a LabProvider above it.");
+  return state;
+}
+
+export function useHeldState(): HeldState {
+  const state = useContext(HeldContext);
+  if (!state) throw new Error("useHeldState needs a LabProvider above it.");
   return state;
 }
 

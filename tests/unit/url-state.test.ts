@@ -1,5 +1,5 @@
 import { describe, expect, test } from "vitest";
-import { componentIds } from "@/content/states";
+import { componentIds, componentStates } from "@/content/states";
 import { presetIds, presets } from "@/lib/tokens/tokens";
 import {
   defaultLabState,
@@ -18,6 +18,7 @@ describe("round trip", () => {
             component,
             tokens: presets[id].tokens,
             view,
+            held: "default",
           };
           expect(parseLabState(writeLabState(state))).toEqual(state);
         }
@@ -36,8 +37,9 @@ describe("round trip", () => {
         component: "button",
         tokens: { ...defaultLabState.tokens, accent: "#1b4a9c", radius: 0 },
         view: "dark",
+        held: "loading",
       }),
-    ).toBe("?component=button&accent=1b4a9c&radius=0&theme=dark");
+    ).toBe("?component=button&accent=1b4a9c&radius=0&theme=dark&state=loading");
   });
 
   test("leaves other parameters alone, and removes ours on reset", () => {
@@ -46,6 +48,18 @@ describe("round trip", () => {
       "?utm_source=portfolio",
     );
   });
+});
+
+test("every state of every component can be linked to", () => {
+  for (const component of componentIds) {
+    for (const { id } of componentStates[component].shown) {
+      const search = `?component=${component}&state=${id}`;
+      expect(parseLabState(search).held, search).toBe(id);
+      expect(writeLabState(parseLabState(search))).toBe(
+        component === "combobox" ? `?state=${id}` : search,
+      );
+    }
+  }
 });
 
 describe("input that is not valid falls back to the default", () => {
@@ -75,6 +89,11 @@ describe("input that is not valid falls back to the default", () => {
     ["motion=401"],
     ["motion=155"],
     ["theme=sepia"],
+    ["state=melting"],
+    ["state=__proto__"],
+    // Real states, but Combobox leaves them out.
+    ["state=pressed"],
+    ["state=drag-over"],
     ["%E0%A4%A"],
     ["&&==&?"],
   ])("%s", (query) => {

@@ -1,0 +1,213 @@
+.stage {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-areas:
+    "surface"
+    "rail"
+    "readout"
+    "caption";
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: minmax(16rem, auto);
+  background: var(--lab-page);
+}
+
+/* Its three parts sit in the grid of the stage. */
+.demo {
+  display: contents;
+}
+
+.demo[hidden] {
+  display: none;
+}
+
+.held,
+.editing {
+  grid-area: surface;
+  min-width: 0;
+}
+
+/* The handles need the width, and there is no state to describe. */
+.stage[data-editing] {
+  grid-template-areas:
+    "surface"
+    "rail";
+}
+
+.held {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem 1rem 4rem;
+}
+
+.specimen {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  width: 100%;
+  max-width: 36rem;
+}
+
+/* No specificity, so a specimen can choose to be narrower. */
+:where(.specimen > div) {
+  width: 100%;
+  max-width: 20rem;
+}
+
+/* Two examples of one state, side by side where they fit. */
+.specimen > [data-several] {
+  max-width: none;
+}
+
+/* The lab's own colors, so no token can hide them. */
+.actions {
+  z-index: 2;
+  display: flex;
+  grid-area: surface;
+  align-self: end;
+  justify-self: start;
+  gap: 0.5rem;
+  align-items: center;
+  padding: 0.5rem;
+  background: var(--lab-page);
+}
+
+.rail {
+  display: flex;
+  grid-area: rail;
+  border-top: 2px solid var(--lab-text);
+  border-bottom: 1px solid var(--lab-line);
+  overflow-x: auto;
+}
+
+.rail label {
+  position: relative;
+  flex: 1 0 auto;
+  cursor: pointer;
+}
+
+.rail input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.rail span {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 2.75rem;
+  padding: 0 0.75rem;
+  border-bottom: 3px solid transparent;
+  color: var(--lab-text-muted);
+  font-size: 0.875rem;
+  white-space: nowrap;
+}
+
+/* The state the live component is in right now. */
+.rail [data-now] span {
+  border-color: currentColor;
+  color: var(--lab-text);
+}
+
+@media (hover: hover) {
+  .rail label:hover span {
+    background: var(--lab-hover);
+    color: var(--lab-text);
+  }
+}
+
+.rail input:checked + span {
+  border-color: var(--lab-text);
+  background: var(--lab-text);
+  color: var(--lab-page);
+}
+
+.rail input:focus-visible + span {
+  outline: 2px solid var(--lab-text);
+  outline-offset: -6px;
+}
+
+.rail input:checked:focus-visible + span {
+  outline-color: var(--lab-page);
+}
+
+/* Tall enough for the longest note, so the page holds still. */
+.readout {
+  grid-area: readout;
+  min-height: 9.5rem;
+  padding-top: 1rem;
+}
+
+.readout p {
+  max-width: 42ch;
+}
+
+.readout .mode {
+  color: var(--lab-text-muted);
+  font-size: 0.875rem;
+}
+
+.readout .name {
+  margin-bottom: 0.375rem;
+  font-family: var(--lab-font-heading);
+  font-size: 2rem;
+  font-weight: 700;
+  line-height: 1.1;
+}
+
+@media (min-width: 48rem) {
+  .stage {
+    grid-template-areas:
+      "surface readout"
+      "surface caption"
+      "rail rail";
+    grid-template-columns: minmax(0, 1fr) 18rem;
+    grid-template-rows: minmax(12rem, 1fr) auto auto;
+    column-gap: 2rem;
+  }
+
+  .stage[data-editing] {
+    grid-template-areas: "surface" "rail";
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: minmax(18.5rem, 1fr) auto;
+  }
+
+  .readout {
+    padding-top: 1.5rem;
+  }
+
+  .readout .name {
+    font-size: 2.25rem;
+  }
+}
+
+@media (min-width: 64rem) {
+  .stage {
+    grid-template-rows: minmax(14rem, 1fr) minmax(4.5rem, auto) auto;
+  }
+}
+
+/* Stays in view while the tiles scroll, where there is height to spare. */
+@media (min-width: 64rem) and (min-height: 44rem) {
+  .stage {
+    position: sticky;
+    top: 0;
+    /* Covers the outline of a tile that passes behind. */
+    margin: -0.5rem -0.5rem 0;
+    padding: 0.5rem 0.5rem 0;
+    box-shadow: 0 1rem 1rem -1rem rgb(28 29 27 / 0.14);
+  }
+
+  html:has(.stage) {
+    scroll-padding-top: 25rem;
+  }
+}

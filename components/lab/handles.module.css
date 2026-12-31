@@ -1,0 +1,209 @@
+.wrapper {
+  --mark: #c2255c;
+
+  position: relative;
+  display: grid;
+  height: 100%;
+  container-type: inline-size;
+}
+
+.surface {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem 1rem;
+}
+
+.component {
+  zoom: 1.15;
+  width: 100%;
+  max-width: 20rem;
+  text-align: center;
+}
+
+.component > div {
+  text-align: start;
+}
+
+.lines {
+  display: none;
+}
+
+.lines path {
+  fill: none;
+  stroke: var(--mark);
+  stroke-width: 1.25;
+}
+
+.handle {
+  position: absolute;
+  width: 1rem;
+  height: 1rem;
+  margin: -0.5rem;
+  border: 2px solid #ffffff;
+  border-radius: 50%;
+  background: var(--mark);
+  box-shadow: 0 0 0 1px var(--mark);
+  cursor: ew-resize;
+  /* Dragging it should not scroll the page. */
+  touch-action: none;
+}
+
+.handle[data-axis="y"] {
+  cursor: ns-resize;
+}
+
+/* Reaches 44px around the dot. */
+.handle::after {
+  position: absolute;
+  inset: -1rem;
+  content: "";
+}
+
+.handle:hover,
+.handle:active {
+  scale: 1.25;
+}
+
+.handle:focus-visible {
+  outline: 2px solid var(--lab-text);
+  outline-offset: 2px;
+  box-shadow:
+    0 0 0 1px var(--mark),
+    0 0 0 7px var(--lab-page);
+}
+
+.hint {
+  padding-top: 0.5rem;
+  font-size: 0.875rem;
+}
+
+/* On small screens there is no room beside the component, so the labels form
+   a row under it. */
+.labels {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.375rem;
+  /* The bottom keeps clear of the button that ends editing. */
+  padding: 0.5rem 0 4rem;
+}
+
+.labels > * {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  min-height: 2rem;
+  padding: 0.25rem 0.625rem;
+  border: 1px solid var(--mark);
+  background: var(--lab-field);
+  color: var(--lab-text);
+  font: inherit;
+  font-size: 0.8125rem;
+  white-space: nowrap;
+}
+
+/* These only show a value. The ones with a border do something. */
+.labels > p {
+  border-color: transparent;
+  background: var(--lab-page);
+}
+
+.labels button,
+.accent input {
+  cursor: pointer;
+}
+
+.labels button:focus-visible,
+.accent:focus-within {
+  outline: 2px solid var(--lab-text);
+  outline-offset: 2px;
+}
+
+@media (hover: hover) {
+  .labels button:hover,
+  .accent:hover {
+    background: var(--mark);
+    color: #ffffff;
+  }
+}
+
+.swatch {
+  width: 1rem;
+  height: 1rem;
+  border: 1px solid #ffffff;
+  outline: 1px solid var(--lab-control);
+}
+
+.accent input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+}
+
+@media (pointer: coarse) {
+  .labels > * {
+    min-height: 2.75rem;
+  }
+}
+
+/* Room for a label on every side, each tied to its spot by a line. */
+@container (min-width: 43rem) {
+  .surface {
+    padding: 1rem 1rem 6rem;
+  }
+
+  .component {
+    zoom: 1.25;
+    max-width: 17rem;
+  }
+
+  .hint {
+    position: absolute;
+    top: 0;
+    left: 0;
+    max-width: 9.5rem;
+    padding: 0.5rem 0.75rem;
+    background: var(--lab-page);
+  }
+
+  .lines {
+    position: absolute;
+    inset: 0;
+    display: block;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+  }
+
+  .labels {
+    position: absolute;
+    inset: 0;
+    display: block;
+    padding: 0;
+    pointer-events: none;
+  }
+
+  .labels > * {
+    position: absolute;
+    top: var(--top);
+    left: var(--left);
+    translate: -50% 0;
+  }
+
+  .labels button,
+  .accent {
+    pointer-events: auto;
+  }
+
+  .labels > [data-side="left"] {
+    translate: -100% -50%;
+  }
+
+  .labels > [data-side="right"] {
+    translate: 0 -50%;
+  }
+}
