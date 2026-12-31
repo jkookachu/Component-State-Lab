@@ -38,7 +38,8 @@
 
 .option span {
   display: flex;
-  align-items: center;
+  flex-direction: column;
+  justify-content: center;
   min-height: 2rem;
   border-bottom: 2px solid transparent;
   color: var(--lab-text-muted);
@@ -73,8 +74,16 @@
   }
 
   .option span {
+    flex-direction: row;
+    align-items: center;
+    justify-content: flex-start;
     gap: 0.5rem;
     border: 0;
+  }
+
+  /* The columns are fixed here, so nothing can move. */
+  .option span::after {
+    content: none;
   }
 
   .option input:checked + span::before {

@@ -1,6 +1,6 @@
 "use client";
 
-import { useId, type ReactNode } from "react";
+import { useEffect, useId, useRef, type ReactNode } from "react";
 import {
   componentIds,
   componentStates,
@@ -12,12 +12,22 @@ import { useComponent } from "./lab-provider";
 export function ComponentPicker() {
   const { component, setComponent } = useComponent();
   const name = useId();
+  const rowRef = useRef<HTMLDivElement>(null);
+
+  // On a small phone a shared link can start with its component off the edge.
+  useEffect(() => {
+    const row = rowRef.current;
+    const label = row?.querySelector("input:checked")?.parentElement;
+    if (!row || !label) return;
+    const right = label.offsetLeft + label.offsetWidth - row.offsetLeft;
+    if (right > row.scrollLeft + row.clientWidth) row.scrollLeft = right;
+  }, [component]);
   return (
     <fieldset className={styles.picker}>
       <legend>
-        <h2>Component</h2>
+        <h2 className="hidden-when-narrow">Component</h2>
       </legend>
-      <div className={styles.options}>
+      <div ref={rowRef} className={styles.options}>
         {componentIds.map((id) => (
           <label key={id} className={styles.option}>
             <input
@@ -27,7 +37,9 @@ export function ComponentPicker() {
               checked={id === component}
               onChange={() => setComponent(id)}
             />
-            <span>{componentStates[id].name}</span>
+            <span data-bold-width={componentStates[id].name}>
+              {componentStates[id].name}
+            </span>
           </label>
         ))}
       </div>

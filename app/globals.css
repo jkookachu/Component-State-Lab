@@ -79,6 +79,28 @@ summary:focus-visible {
   font-family: var(--font-family);
 }
 
+/* Where the layout already says it. Still there for screen readers. */
+@media (max-width: 63.99rem) {
+  .hidden-when-narrow {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+}
+
+/* Bold text is wider. This keeps room for it, so choosing an option does not
+   nudge the ones next to it. Goes on a column or a block. */
+[data-bold-width]::after {
+  display: block;
+  height: 0;
+  overflow: hidden;
+  visibility: hidden;
+  font-weight: 600;
+  content: attr(data-bold-width);
+}
+
 /* While a shared link is being restored. Shows the page after three seconds
    even if the scripts never load. */
 [data-restoring] body {

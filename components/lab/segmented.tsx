@@ -32,7 +32,7 @@ export function Segmented<Value extends string>({
               checked={option.value === value}
               onChange={() => onChange(option.value)}
             />
-            <span>{option.label}</span>
+            <span data-bold-width={option.label}>{option.label}</span>
           </label>
         ))}
       </div>

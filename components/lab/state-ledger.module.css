@@ -14,6 +14,15 @@
   margin: 0;
 }
 
+/* Some names leave room beside them and some do not. Always stacking keeps the
+   control in one place when the component changes. */
+@container (max-width: 29.99rem) {
+  .head {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
 .columns {
   display: none;
 }

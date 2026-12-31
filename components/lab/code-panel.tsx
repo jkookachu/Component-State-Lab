@@ -130,6 +130,7 @@ export function CodePanel({ sources }: { sources: Sources }) {
             aria-controls={tab.id === active ? panelId : undefined}
             tabIndex={tab.id === active ? 0 : -1}
             className={styles.tab}
+            data-bold-width={tab.label}
             onClick={() => setActive(tab.id)}
           >
             {tab.label}

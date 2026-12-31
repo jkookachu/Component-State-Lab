@@ -43,7 +43,11 @@ const fontVariables = [urbanist, hanken, publicSans, nunito, plex]
 
 export const metadata: Metadata = {
   title: "Component State Lab",
-  description: "Every state of a UI component, side by side.",
+  description:
+    "See every state of a Button, Text Field, Combobox, and File Upload side by side. Change the design tokens, try each component, and copy the code.",
+  // The image is app/opengraph-image.png. Next adds its address and size.
+  openGraph: { type: "website", siteName: "Component State Lab" },
+  twitter: { card: "summary_large_image" },
 };
 
 export default function RootLayout({ children }: { children: ReactNode }) {

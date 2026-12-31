@@ -44,7 +44,9 @@ export function TokenPanel() {
 
   return (
     <section aria-labelledby="tokens-heading">
-      <h2 id="tokens-heading">Tokens</h2>
+      <h2 id="tokens-heading" className="hidden-when-narrow">
+        Tokens
+      </h2>
       <p className={styles.hint}>Change a token. Every state updates.</p>
 
       <div className={styles.presets} role="group" aria-label="Presets">

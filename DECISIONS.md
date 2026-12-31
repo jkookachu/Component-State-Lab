@@ -89,3 +89,14 @@ Choices the spec did not cover, or where two parts of it disagreed. Format: what
 - **A shared link hides the page until its view is ready.** Alternative: show the defaults first, then switch. That would flash the wrong component and colors. If scripts never load, the page appears after three seconds.
 - **A shared link does not store the code tab, typed text, or scroll position.** Alternative: store them too. The spec asks for the component and tokens, and we agreed to add the theme.
 - **The copied code is tested in a separate React project.** Alternative: trust that it works. The test copies through the real buttons, runs a strict type check, builds, and compares ten states in both themes with the originals.
+
+## Phase 5, polish
+
+- **The token sheet does not block the page behind it.** Alternative: a modal sheet with a dimmed page. Watching the component change is the point, so the page still scrolls and works.
+- **One copy of the controls serves the side panel and the sheet.** Alternative: a second set for phones. CSS picks the layout, so the first paint is right and there is nothing to keep in step.
+- **The bar also shows the contrast result.** Alternative: only a "Tokens" button. A problem should be visible while the sheet is closed.
+- **Opening the sheet brings the live component into view.** Alternative: leave the page where it is. On a short phone the sheet covered the component. Visitors who have scrolled on to the states are not moved.
+- **On phones the "Component" and "Tokens" headings are for screen readers only.** Alternative: show them. The row and the button already say it, and the space goes to the component.
+- **Hover colors show only for pointers that hover.** Alternative: always. After a tap the color stayed, and looked like a selection.
+- **Off-screen grid rows are drawn as usual.** Alternative: `content-visibility`, which skips them. Measured over four runs each, it made no difference.
+- **The social image is a still picture made from the real button.** Alternative: draw it with code at build time. A picture is simpler and never changes per link. It has to be made again if the button changes.

@@ -26,6 +26,8 @@ Related, found by looking at screenshots while every test passed:
 - Choosing one theme left an empty column in the middle of the grid. The tests only checked that the other theme was hidden. It now has a test.
 - The roomy preset pushed one button to a second line, which broke the column alignment the ledger depends on. It now has a test.
 
+- On a short phone, the open token sheet covered the live component, so a visitor could not see what changed. It now has a test at five screen sizes.
+
 Related, caught by axe while every other test passed: the Combobox list scrolled inside a wrapper instead of being the scrolling element itself. axe warns that a wrapper like that can be out of reach of the keyboard in Safari.
 
 ## Tradeoffs explained differently to a designer and an engineer

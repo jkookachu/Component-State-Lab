@@ -11,6 +11,7 @@ import { LabProvider } from "@/components/lab/lab-provider";
 import { StateLedger } from "@/components/lab/state-ledger";
 import { TextFieldSpecimen } from "@/components/lab/text-field-specimen";
 import { TokenPanel } from "@/components/lab/token-panel";
+import { TokenSheet } from "@/components/lab/token-sheet";
 import { TryButton } from "@/components/lab/try-button";
 import { TryCombobox } from "@/components/lab/try-combobox";
 import { TryFileUpload } from "@/components/lab/try-file-upload";
@@ -31,13 +32,15 @@ export default function Page() {
       </header>
       <div className={styles.layout}>
         <aside className={styles.panel} aria-label="Controls">
-          <div className={styles.controls}>
-            <ComponentPicker />
-            <TokenPanel />
-          </div>
-          <div className={styles.contrast}>
-            <ContrastSummary />
-          </div>
+          <ComponentPicker />
+          <TokenSheet>
+            <div className={styles.controls}>
+              <TokenPanel />
+            </div>
+            <div className={styles.contrast}>
+              <ContrastSummary />
+            </div>
+          </TokenSheet>
         </aside>
         <main className={styles.view}>
           <ComponentView

@@ -10,11 +10,16 @@
   flex-wrap: wrap;
   align-items: baseline;
   gap: 0.25rem 1.25rem;
-  padding-block: 1.25rem;
+  padding-block: 1rem;
+}
+
+.header h1 {
+  flex: 1 1 auto;
 }
 
 .header p {
-  flex: 1 1 16rem;
+  order: 1;
+  flex-basis: 100%;
   color: var(--lab-text-muted);
 }
 
@@ -33,22 +38,32 @@
 }
 
 .panel {
-  margin-bottom: 2rem;
-}
-
-.controls {
-  display: grid;
-  gap: 1.25rem;
+  margin-bottom: 1.25rem;
 }
 
 .contrast {
   padding-top: 1rem;
 }
 
+@media (min-width: 40rem) {
+  .header h1 {
+    flex: none;
+  }
+
+  .header p {
+    order: 0;
+    flex: 1;
+  }
+}
+
 @media (min-width: 64rem) {
   .header,
   .layout {
     padding-inline: 2rem;
+  }
+
+  .header {
+    padding-block: 1.25rem;
   }
 
   .layout {
@@ -63,6 +78,7 @@
     top: 1rem;
     display: flex;
     flex-direction: column;
+    gap: 1.25rem;
     /* Leaves room for the header, so the contrast result is on screen before
        any scrolling. */
     max-height: calc(100dvh - 5.75rem);
