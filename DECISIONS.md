@@ -100,3 +100,20 @@ Choices the spec did not cover, or where two parts of it disagreed. Format: what
 - **Hover colors show only for pointers that hover.** Alternative: always. After a tap the color stayed, and looked like a selection.
 - **Off-screen grid rows are drawn as usual.** Alternative: `content-visibility`, which skips them. Measured over four runs each, it made no difference.
 - **The social image is a still picture made from the real button.** Alternative: draw it with code at build time. A picture is simpler and never changes per link. It has to be made again if the button changes.
+
+## Interface refresh
+
+Added after Phase 5, on request. The stage, the held states, and the handles go beyond the spec. The tiles replace the ledger rows from Phase 1.
+
+- **A stage names the state of the live component.** Alternative: the earlier demo and table, which never linked what you did to the state it showed. On first load, 24 buttons there did nothing and 3 worked.
+- **The live state is read from the page.** Alternative: have each component report it. The components stay free of lab code, so the code you copy does too.
+- **Every state is a tile that opens on the stage.** Alternative: keep the table rows. The notes now show one at a time, on the stage, so more states fit on a screen.
+- **Specimens in tiles are drawn at 75%.** Alternative: full size, which fits half as many. The stage shows them at full size, and tests compare them at full size.
+- **A tile has one real button, its name, and the whole tile is its hit area.** Alternative: put the specimens inside the button. Screen readers would then hear every label in it, and buttons cannot hold other buttons.
+- **The live component stays on the page while a state is held.** Alternative: remove it. Anything typed or uploaded would be lost.
+- **The held state is in the link.** Alternative: only the component and tokens, as in Phase 4. "Look at this error state" is a likely reason to share.
+- **Handles appear only while editing.** Alternative: always show them. They cover the component, and a drag could be mistaken for a press.
+- **Handles repeat controls from the panel.** Alternative: only the handles. The panel has exact values, and is easier to use with a screen reader or on a phone.
+- **Handles use one fixed pink.** Alternative: the accent. They have to stand out from any accent and either theme.
+- **The stage follows the page only on large screens.** Alternative: everywhere. On a phone it would cover most of the screen.
+- **Screen readers hear the note for a state you choose, not for live ones.** Alternative: announce both. Live components already announce themselves, and naming every hover would never stop talking.

@@ -118,12 +118,13 @@ export function Stage({ component, demo, specimens, editable }: StageProps) {
   const editRef = useRef<HTMLButtonElement>(null);
   useDetectState(demoRef, component);
 
-  // Someone may choose a tile far below. On small screens the stage does not
-  // follow the page, so bring it back.
+  // Someone may choose a tile far below. Large screens keep the stage in view.
+  // Small ones do not, so bring it back.
   const lastHeld = useRef(held);
   useEffect(() => {
-    if (held && held !== lastHeld.current) {
-      stageRef.current?.scrollIntoView({ block: "nearest" });
+    const stage = stageRef.current;
+    if (held && held !== lastHeld.current && stage) {
+      if (stage.getBoundingClientRect().top < 0) stage.scrollIntoView();
     }
     lastHeld.current = held;
   }, [held]);

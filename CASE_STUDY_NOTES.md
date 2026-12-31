@@ -11,7 +11,18 @@ Mockups are in `docs/case-study/`.
 
 ## AI suggestions overridden, with before and after
 
-None yet.
+**The first finished layout.** It passed every test, but it asked visitors to read a table. The request was to refine it and make it more interactive and intuitive. What a review of the page at 1440 by 900 found:
+
+- 24 buttons on first load did nothing. 3 worked.
+- The live component was gone after one scroll.
+- Using it never pointed to the matching state.
+
+Two working prototypes came next, built from the real components:
+
+- **A, Stage:** `stage-prototype-a.png`. The base of the final layout.
+- **B, Handles:** `stage-prototype-b.png`. Its handles were added to A, behind an Edit button.
+
+Before and after: `stage-before.png`, `stage-after.png`, `stage-after-editing.png`.
 
 ## Accessibility bugs found by hand that automated tests missed
 
@@ -27,6 +38,10 @@ Related, found by looking at screenshots while every test passed:
 - The roomy preset pushed one button to a second line, which broke the column alignment the ledger depends on. It now has a test.
 
 - On a short phone, the open token sheet covered the live component, so a visitor could not see what changed. It now has a test at five screen sizes.
+
+- Lists and hit areas from the tiles came through the stage as they scrolled behind it, and would have taken its clicks. It now has a test.
+
+Related, caught by a test when the layout changed: the long button labels had enough room to fit on one line, so the "Long content" state showed nothing special.
 
 Related, caught by axe while every other test passed: the Combobox list scrolled inside a wrapper instead of being the scrolling element itself. axe warns that a wrapper like that can be out of reach of the keyboard in Safari.
 

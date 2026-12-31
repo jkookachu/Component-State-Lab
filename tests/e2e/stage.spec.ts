@@ -228,6 +228,21 @@ test.describe("the stage stays in view on large screens", () => {
   }
 });
 
+test("choosing a tile on a large screen keeps your place", async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto("/", { waitUntil: "networkidle" });
+  await page.evaluate(() => window.scrollTo(0, 500));
+  const place = async () => (await tile(page, "open").boundingBox())!;
+  const before = await place();
+  await page.mouse.click(
+    before.x + before.width / 2,
+    before.y + before.height - 20,
+  );
+  await expect(rail(page, "Open")).toBeChecked();
+  // The stage can grow, and the browser then scrolls to make up for it.
+  expect(Math.abs((await place()).y - before.y)).toBeLessThan(1);
+});
+
 test("nothing shows through or blocks the stage as tiles pass behind", async ({
   page,
 }) => {
